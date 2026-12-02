@@ -44,6 +44,13 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "12mb",
     },
   },
+  async redirects() {
+    // Dirección corta de Penguin. La página usa rutas relativas, por eso se
+    // redirige al archivo en vez de reescribir.
+    return [
+      { source: "/pel", destination: "/pel/index.html", permanent: false },
+    ];
+  },
   async headers() {
     const csp = [
       "default-src 'self'",

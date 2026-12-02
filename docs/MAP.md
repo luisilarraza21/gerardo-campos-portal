@@ -509,6 +509,7 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - Dirección oficial: `https://gerardocamposestudio.com` (DNS en Wix: A `@` → 76.76.21.21, CNAME `www` → cname.vercel-dns.com). `NEXT_PUBLIC_APP_URL` apunta ahí.
 - `vercel.json` → `redirects`: `www.gerardocamposestudio.com` lleva a la dirección sin `www`.
 - `gerardo-campos-estudio.vercel.app` sigue activa (QR y enlaces anteriores).
+- Penguin Endless Love: `gerardocamposestudio.com/pel` (`next.config.ts` → `redirects`). `PENGUIN_SHOP_URL` apunta a la copia del portal (`public/pel`), ya no al sitio externo. Sigue con `noindex`.
 
 ### 2026-11-30 — Entrega "PEL y GCE" (respaldo: tag `v1-original`)
 - Precios de obra SIEMPRE a consulta: `works/actions.ts` (`deriveSale(status)`; "en venta" se controla con el interruptor, no con el precio); ficha muestra el motivo. Los `price_usd` se conservan en la base.
