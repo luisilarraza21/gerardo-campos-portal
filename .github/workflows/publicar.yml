@@ -71,7 +71,7 @@ jobs:
 
       - name: Publicar en Vercel
         if: ${{ env.VERCEL_TOKEN != '' }}
-        run: npx --yes vercel@52.2.0 deploy --prod --yes --token="$VERCEL_TOKEN"
+        run: npx --yes vercel@63.1.2 deploy --prod --yes --token="$VERCEL_TOKEN"
 
       - name: Marcar la versión publicada
         if: ${{ env.VERCEL_TOKEN != '' }}
