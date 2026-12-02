@@ -17,7 +17,7 @@
 
 ## Cómo publicar
 
-1. `git pull` antes de empezar.
+1. `git pull` antes de empezar. Instala con `pnpm install` (el proyecto no usa npm).
 2. Trabaja en una rama: `git checkout -b diseno/lo-que-sea`.
 3. Cuando esté listo, pásalo a `main` (pull request o merge) y súbelo.
 4. En la pestaña **Actions** verás "Publicar sitio". En verde y sin avisos, ya está en vivo.

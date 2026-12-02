@@ -39,7 +39,7 @@ jobs:
             echo "::error::Falta la etiqueta 'publicado'. No se publica."
             exit 1
           fi
-          PROTEGIDO='^(lib|supabase|scripts|\.github|app/api|app/admin|app/aliados|app/passport|app/brief|components/admin)/|^(proxy\.ts|next\.config\.ts|package\.json|package-lock\.json|tsconfig\.json|vercel\.json|\.vercelignore|app/sw\.ts)$|^\.env|(^|/)(actions|route)\.ts$'
+          PROTEGIDO='^(lib|supabase|scripts|\.github|app/api|app/admin|app/aliados|app/passport|app/brief|components/admin)/|^(proxy\.ts|next\.config\.ts|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|package-lock\.json|tsconfig\.json|vercel\.json|\.vercelignore|app/sw\.ts)$|^\.env|(^|/)(actions|route)\.ts$'
           TOCADOS=$(git diff --no-renames --name-only refs/tags/publicado HEAD | grep -E "$PROTEGIDO" || true)
           if [ -n "$TOCADOS" ]; then
             echo "::error::Estos cambios tocan el funcionamiento y necesitan revisión antes de publicarse:"
@@ -51,18 +51,23 @@ jobs:
         if: ${{ env.VERCEL_TOKEN == '' }}
         run: echo "::warning::No está configurado el secreto VERCEL_TOKEN. No se publicó nada."
 
+      - uses: pnpm/action-setup@v4
+        if: ${{ env.VERCEL_TOKEN != '' }}
+        with:
+          version: 10.33.2
+
       - uses: actions/setup-node@v4
         if: ${{ env.VERCEL_TOKEN != '' }}
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
 
       - name: Revisar que el código no tenga errores
         if: ${{ env.VERCEL_TOKEN != '' }}
         run: |
-          npm ci
-          npx next typegen
-          npx tsc --noEmit
+          pnpm install --frozen-lockfile
+          pnpm exec next typegen
+          pnpm exec tsc --noEmit
 
       - name: Publicar en Vercel
         if: ${{ env.VERCEL_TOKEN != '' }}
