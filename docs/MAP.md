@@ -502,6 +502,7 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - `.github/workflows/publicar.yml` (NUEVO): publica `main` en Vercel si el secreto `VERCEL_TOKEN` existe; frena los cambios de backend respecto de la etiqueta `publicado`.
 - `CONTRIBUTING.md` (NUEVO): reparto estética (Prato) / funcionamiento (Luis).
 - Este repositorio (GitHub) es la versión oficial; no publicar desde copias locales anteriores.
+- **Pendiente:** la publicación automática NO funciona todavía. Vercel (plan Hobby) bloquea el despliegue porque el autor del commit no tiene acceso al proyecto y el repositorio es privado. La llave limitada al proyecto sí funciona con la CLI 63.1.2.
 
 ### 2026-11-30 — Entrega "PEL y GCE" (respaldo: tag `v1-original`)
 - Precios de obra SIEMPRE a consulta: `works/actions.ts` (`deriveSale(status)`; "en venta" se controla con el interruptor, no con el precio); ficha muestra el motivo. Los `price_usd` se conservan en la base.
