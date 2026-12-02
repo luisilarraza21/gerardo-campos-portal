@@ -504,6 +504,12 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - Este repositorio (GitHub) es la versión oficial; no publicar desde copias locales anteriores.
 - El repositorio es **público** desde el 2026-12-02: con repo privado, Vercel Hobby bloqueaba el despliegue por el autor del commit. No agregar claves ni datos privados. La publicación automática usa la CLI 63.1.2 con una llave limitada al proyecto.
 
+### 2026-12-02 — Dominio propio
+
+- Dirección oficial: `https://gerardocamposestudio.com` (DNS en Wix: A `@` → 76.76.21.21, CNAME `www` → cname.vercel-dns.com). `NEXT_PUBLIC_APP_URL` apunta ahí.
+- `vercel.json` → `redirects`: `www.gerardocamposestudio.com` lleva a la dirección sin `www`.
+- `gerardo-campos-estudio.vercel.app` sigue activa (QR y enlaces anteriores).
+
 ### 2026-11-30 — Entrega "PEL y GCE" (respaldo: tag `v1-original`)
 - Precios de obra SIEMPRE a consulta: `works/actions.ts` (`deriveSale(status)`; "en venta" se controla con el interruptor, no con el precio); ficha muestra el motivo. Los `price_usd` se conservan en la base.
 - Tienda: solo Pop Cube (`is_for_sale`), sin precio. Un objeto privado puesto en la tienda no muestra "Con dueño" ni "ya tiene dueño".
