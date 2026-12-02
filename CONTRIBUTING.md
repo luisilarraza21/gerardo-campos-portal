@@ -17,9 +17,6 @@
 
 ## Cómo publicar
 
-> **Pendiente (2026-12-02): la publicación todavía no funciona.** Vercel bloquea el despliegue por
-> el plan actual. Puedes trabajar y subir ramas; no pases nada a `main` hasta que Luis confirme.
-
 1. `git pull` antes de empezar. Instala con `pnpm install` (el proyecto no usa npm).
 2. Trabaja en una rama: `git checkout -b diseno/lo-que-sea`.
 3. Cuando esté listo, pásalo a `main` (pull request o merge) y súbelo.
