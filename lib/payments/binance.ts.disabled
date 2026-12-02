@@ -1,0 +1,13 @@
+/**
+ * STUB — Binance Pay Payment Provider.
+ *
+ * NO ESTÁ ACTIVO en este sprint. Para activarlo en fase futura:
+ *   1. Renombrar a `binance.ts`
+ *   2. Configurar BINANCE_PAY_KEY + BINANCE_PAY_SECRET en .env
+ *   3. Implementar createCheckout via Binance Pay API
+ *   4. Implementar verifyPayment con webhook handler
+ *   5. Cambiar getPaymentProvider() en lib/payments/index.ts
+ *
+ * Referencia: https://developers.binance.com/docs/binance-pay/introduction
+ */
+export {};

@@ -1,0 +1,168 @@
+{
+  "common": {
+    "appName": "Gerardo Campos Estudio",
+    "languageSwitcher": "Idioma",
+    "menu": "Menú",
+    "close": "Cerrar"
+  },
+  "nav": {
+    "work": "Obra",
+    "atelier": "Atelier",
+    "forBrands": "Para marcas",
+    "experiences": "Experiencias",
+    "consult": "Consultar",
+    "home": "Inicio",
+    "collections": "Colecciones",
+    "works": "Colaboraciones",
+    "events": "Live Art",
+    "shop": "Tienda",
+    "history": "Biografía del Artista",
+    "about": "Sobre",
+    "contact": "Contacto",
+    "catalog": "Catálogo"
+  },
+  "home": {
+    "discoverWork": "Descubrir obra",
+    "recentWorks": "Obras recientes",
+    "viewAll": "Ver todo",
+    "featuredCollections": "Colecciones destacadas",
+    "ctaTitle": "¿Te interesa una obra?",
+    "ctaText": "Escríbeme y conversemos sobre disponibilidad, comisiones o exhibiciones.",
+    "ctaButton": "Contactar"
+  },
+  "collections": {
+    "title": "Colecciones",
+    "subtitle": "Series y cuerpos de obra",
+    "worksCount": "{count, plural, =0 {Sin obras todavía} =1 {1 obra} other {# obras}}",
+    "empty": "Todavía no hay colecciones publicadas.",
+    "backToCollections": "Volver a colecciones"
+  },
+  "works_section": {
+    "title": "Colaboraciones",
+    "subtitle": "Colaboraciones de marca, exhibiciones destacadas y prensa.",
+    "featured": "Destacados",
+    "partner": "Marca / Aliado"
+  },
+  "work": {
+    "year": "Año",
+    "technique": "Técnica",
+    "dimensions": "Dimensiones",
+    "edition": "Edición",
+    "editionOf": "{number} de {total}",
+    "status": "Estado",
+    "statusAvailable": "Disponible",
+    "statusSold": "Vendida",
+    "statusReserved": "Reservada",
+    "statusPrivate": "Privada",
+    "price": "Precio",
+    "priceConsult": "Consultar disponibilidad",
+    "inspiration": "Inspiración",
+    "certified": "Obra certificada",
+    "certifiedNote": "Esta obra tiene un certificado digital de autenticidad.",
+    "inquireAbout": "Consultar sobre esta obra",
+    "buyNow": "Comprar ahora",
+    "addToCart": "Agregar al carrito",
+    "backToCollection": "Volver a la colección",
+    "notFound": "Obra no encontrada"
+  },
+  "events": {
+    "title": "Eventos",
+    "subtitle": "Talleres, aperturas, charlas y exhibiciones.",
+    "empty": "No hay eventos publicados todavía.",
+    "spotsLeft": "{count, plural, =0 {Sin cupos} =1 {1 cupo restante} other {# cupos restantes}}",
+    "soldOut": "Cupos agotados",
+    "venue": "Lugar",
+    "duration": "Duración",
+    "capacity": "Capacidad",
+    "price": "Precio",
+    "free": "Gratis",
+    "whatIncludes": "Qué incluye",
+    "whatToBring": "Qué traer",
+    "reserve": "Reservar lugar",
+    "reservationCode": "Tu código de reserva",
+    "form": {
+      "name": "Nombre completo",
+      "email": "Email",
+      "phone": "Teléfono",
+      "attendees": "Cantidad de asistentes",
+      "message": "Mensaje (opcional)",
+      "submit": "Confirmar reserva",
+      "submitting": "Confirmando...",
+      "paymentNotice": "Este evento tiene un costo. Tras confirmar tu reserva, el artista te contactará para coordinar el pago.",
+      "success": "Reserva confirmada",
+      "successText": "Te enviamos un email con todos los detalles. Anota tu código por las dudas:"
+    }
+  },
+  "shop": {
+    "title": "Tienda",
+    "subtitle": "Obras disponibles. Precio a consulta, según el envío, la ubicación y el enmarcado.",
+    "empty": "Todavía no hay obras a la venta.",
+    "cartTitle": "Tu carrito",
+    "cartEmpty": "Tu carrito está vacío.",
+    "removeFromCart": "Quitar",
+    "subtotal": "Subtotal",
+    "checkout": "Ir al checkout",
+    "checkoutTitle": "Checkout",
+    "checkoutSubtitle": "Completa tus datos. El artista te contactará para coordinar pago y envío.",
+    "checkoutNotice": "Esta plataforma todavía no procesa pagos directamente. Tu solicitud se envía al artista; él coordina el pago y el envío contigo.",
+    "buyer": {
+      "name": "Nombre completo",
+      "email": "Email",
+      "phone": "Teléfono",
+      "country": "País",
+      "addressLine": "Dirección",
+      "addressCity": "Ciudad",
+      "addressZip": "Código postal",
+      "acceptTerms": "Acepto los términos: el artista me contactará para coordinar pago y envío."
+    },
+    "summary": "Resumen",
+    "submit": "Solicitar compra",
+    "submitting": "Enviando solicitud...",
+    "successTitle": "Solicitud enviada",
+    "successText": "Recibimos tu solicitud. El artista te escribirá pronto.",
+    "thanksBackHome": "Volver al inicio"
+  },
+  "certificates_section": {
+    "title": "Certificados digitales",
+    "subtitle": "Cada obra tiene un certificado único con firma criptográfica.",
+    "comingSoon": "Próximamente — pronto vas a poder explorar y verificar certificados desde aquí."
+  },
+  "about": {
+    "title": "Historia",
+    "biography": "Biografía",
+    "exhibitions": "Exhibiciones",
+    "press": "Prensa",
+    "collaborations": "Colaboraciones",
+    "empty": "Próximamente."
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "Para consultas de obras, exhibiciones, prensa o colaboraciones.",
+    "name": "Nombre",
+    "email": "Email",
+    "type": "Tipo de consulta",
+    "typeGeneral": "General",
+    "typeCollector": "Coleccionista",
+    "typePress": "Prensa",
+    "typeNewsletter": "Newsletter",
+    "message": "Mensaje",
+    "send": "Enviar",
+    "sending": "Enviando...",
+    "success": "Mensaje enviado. Te respondo pronto.",
+    "errorRequired": "Este campo es obligatorio",
+    "errorEmail": "Email inválido"
+  },
+  "errors": {
+    "artistNotFound": "Artista no encontrado",
+    "generic": "Algo salió mal. Intenta de nuevo.",
+    "cupoLleno": "Este evento ya no tiene cupos disponibles."
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "subtitle": "Recibe nuevas obras, próximos eventos y exhibiciones directo en tu inbox."
+  },
+  "footer": {
+    "poweredBy": "Marca + certificación digital por",
+    "viewCertificate": "Ver certificado"
+  }
+}

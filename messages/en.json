@@ -1,0 +1,168 @@
+{
+  "common": {
+    "appName": "Gerardo Campos Estudio",
+    "languageSwitcher": "Language",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "nav": {
+    "work": "Artwork",
+    "atelier": "Atelier",
+    "forBrands": "For brands",
+    "experiences": "Experiences",
+    "consult": "Inquire",
+    "home": "Home",
+    "collections": "Collections",
+    "works": "Collaborations",
+    "events": "Live Art",
+    "shop": "Shop",
+    "history": "Artist Biography",
+    "about": "About",
+    "contact": "Contact",
+    "catalog": "Catalog"
+  },
+  "home": {
+    "discoverWork": "Discover the work",
+    "recentWorks": "Recent works",
+    "viewAll": "View all",
+    "featuredCollections": "Featured collections",
+    "ctaTitle": "Interested in a piece?",
+    "ctaText": "Reach out and let's talk availability, commissions or exhibitions.",
+    "ctaButton": "Get in touch"
+  },
+  "collections": {
+    "title": "Collections",
+    "subtitle": "Series and bodies of work",
+    "worksCount": "{count, plural, =0 {No works yet} =1 {1 work} other {# works}}",
+    "empty": "No collections published yet.",
+    "backToCollections": "Back to collections"
+  },
+  "works_section": {
+    "title": "Collaborations",
+    "subtitle": "Brand collaborations, featured exhibitions and press.",
+    "featured": "Featured",
+    "partner": "Brand / Partner"
+  },
+  "work": {
+    "year": "Year",
+    "technique": "Technique",
+    "dimensions": "Dimensions",
+    "edition": "Edition",
+    "editionOf": "{number} of {total}",
+    "status": "Status",
+    "statusAvailable": "Available",
+    "statusSold": "Sold",
+    "statusReserved": "Reserved",
+    "statusPrivate": "Private",
+    "price": "Price",
+    "priceConsult": "Inquire for availability",
+    "inspiration": "Inspiration",
+    "certified": "Certified work",
+    "certifiedNote": "This work has a digital certificate of authenticity.",
+    "inquireAbout": "Inquire about this work",
+    "buyNow": "Buy now",
+    "addToCart": "Add to cart",
+    "backToCollection": "Back to collection",
+    "notFound": "Work not found"
+  },
+  "events": {
+    "title": "Events",
+    "subtitle": "Workshops, openings, talks and exhibitions.",
+    "empty": "No published events yet.",
+    "spotsLeft": "{count, plural, =0 {Sold out} =1 {1 spot left} other {# spots left}}",
+    "soldOut": "Sold out",
+    "venue": "Venue",
+    "duration": "Duration",
+    "capacity": "Capacity",
+    "price": "Price",
+    "free": "Free",
+    "whatIncludes": "What's included",
+    "whatToBring": "What to bring",
+    "reserve": "Reserve your spot",
+    "reservationCode": "Your reservation code",
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "attendees": "Number of attendees",
+      "message": "Message (optional)",
+      "submit": "Confirm reservation",
+      "submitting": "Confirming...",
+      "paymentNotice": "This event has a cost. After confirming, the artist will contact you to coordinate payment.",
+      "success": "Reservation confirmed",
+      "successText": "We sent you an email with the details. Save your code just in case:"
+    }
+  },
+  "shop": {
+    "title": "Shop",
+    "subtitle": "Available works. Price on request, depending on shipping, location and framing.",
+    "empty": "No works for sale yet.",
+    "cartTitle": "Your cart",
+    "cartEmpty": "Your cart is empty.",
+    "removeFromCart": "Remove",
+    "subtotal": "Subtotal",
+    "checkout": "Go to checkout",
+    "checkoutTitle": "Checkout",
+    "checkoutSubtitle": "Fill in your details. The artist will contact you to coordinate payment and shipping.",
+    "checkoutNotice": "This platform does not process payments directly yet. Your request goes to the artist; they coordinate payment and shipping with you.",
+    "buyer": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "country": "Country",
+      "addressLine": "Address",
+      "addressCity": "City",
+      "addressZip": "ZIP / Postal code",
+      "acceptTerms": "I accept the terms: the artist will contact me to coordinate payment and shipping."
+    },
+    "summary": "Summary",
+    "submit": "Request purchase",
+    "submitting": "Sending request...",
+    "successTitle": "Request sent",
+    "successText": "We received your request. The artist will reach out soon.",
+    "thanksBackHome": "Back to home"
+  },
+  "certificates_section": {
+    "title": "Digital certificates",
+    "subtitle": "Every work has a unique certificate with cryptographic signature.",
+    "comingSoon": "Coming soon — you'll be able to explore and verify certificates from here."
+  },
+  "about": {
+    "title": "History",
+    "biography": "Biography",
+    "exhibitions": "Exhibitions",
+    "press": "Press",
+    "collaborations": "Collaborations",
+    "empty": "Coming soon."
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "For artwork inquiries, exhibitions, press or collaborations.",
+    "name": "Name",
+    "email": "Email",
+    "type": "Inquiry type",
+    "typeGeneral": "General",
+    "typeCollector": "Collector",
+    "typePress": "Press",
+    "typeNewsletter": "Newsletter",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending...",
+    "success": "Message sent. I'll get back to you soon.",
+    "errorRequired": "This field is required",
+    "errorEmail": "Invalid email"
+  },
+  "errors": {
+    "artistNotFound": "Artist not found",
+    "generic": "Something went wrong. Please try again.",
+    "cupoLleno": "This event is sold out."
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "subtitle": "Get new works, upcoming events and exhibitions straight to your inbox."
+  },
+  "footer": {
+    "poweredBy": "Brand + digital certification by",
+    "viewCertificate": "View certificate"
+  }
+}

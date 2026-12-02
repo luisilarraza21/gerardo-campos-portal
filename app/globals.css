@@ -1,0 +1,450 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Satoshi Variable — fuente oficial GCE, self-hosted desde /public/brand/gerardo-campos/fonts/ */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/brand/gerardo-campos/fonts/Satoshi-Variable.woff2") format("woff2-variations"),
+       url("/brand/gerardo-campos/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/brand/gerardo-campos/fonts/Satoshi-VariableItalic.woff2") format("woff2-variations"),
+       url("/brand/gerardo-campos/fonts/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Penguin Endless Love — tipografías oficiales del manual, self-hosted */
+@font-face {
+  font-family: "PenguinDisplay";
+  src: url("/brand/penguin/fonts/PenguinDisplay-Variable.woff2") format("woff2-variations"),
+       url("/brand/penguin/fonts/PenguinDisplay-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PenguinSerif";
+  src: url("/brand/penguin/fonts/PenguinSerif-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PenguinSerif";
+  src: url("/brand/penguin/fonts/PenguinSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PenguinSerif";
+  src: url("/brand/penguin/fonts/PenguinSerif-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PenguinSerif";
+  src: url("/brand/penguin/fonts/PenguinSerif-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-anton);
+  --font-display: var(--font-anton);
+  --font-satoshi: "Satoshi", var(--font-geist-sans), system-ui, sans-serif;
+
+  /* shadcn tokens estándar */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* === PALETA OFICIAL GCE (Manual Cap. 3) — REF: GCE-ID-001 === */
+  /* NO modificar sin leer BRAND.md */
+  --color-gce-structure: var(--gce-structure);
+  --color-gce-structure-soft: var(--gce-structure-soft);
+  --color-gce-canvas: var(--gce-canvas);
+  --color-gce-canvas-deep: var(--gce-canvas-deep);
+  --color-gce-accent: var(--gce-accent);
+  --color-gce-accent-soft: var(--gce-accent-soft);
+  --color-gce-accent-deep: var(--gce-accent-deep);
+  --color-gce-concrete: var(--gce-concrete);
+  --color-gce-concrete-soft: var(--gce-concrete-soft);
+  --color-gce-depth: var(--gce-depth);
+
+  /* Aliases legacy — diferenciamos por uso:
+     - "ink" sigue siendo el color OSCURO (para bg-ink en footer, etc.)
+     - "bone" / "cream" son los colores CLAROS (para text-bone sobre oscuro)
+     Reglas: usar text-bone para texto sobre fondo oscuro; usar bg-ink para
+     fondos oscuros; nada de naranja, ocre, terracota. */
+  --color-cream: var(--gce-canvas);
+  --color-cream-deep: var(--gce-structure-soft);
+  --color-bone: var(--gce-canvas);
+  --color-bone-deep: var(--gce-structure-soft);
+  --color-ink: var(--gce-structure);               /* OSCURO — para bg-ink */
+  --color-ink-soft: var(--gce-concrete);           /* gris #B1B3B3 */
+  --color-teal: var(--gce-accent);
+  --color-teal-soft: var(--gce-accent-soft);
+  --color-teal-deep: var(--gce-accent);            /* sobre oscuro, "deep" no aplica — usar accent */
+  --color-teal-ink: var(--gce-canvas);
+  --color-terracotta: var(--gce-accent);
+  --color-terracotta-deep: var(--gce-accent);
+  --color-ochre: var(--gce-accent);
+  --color-ochre-soft: var(--gce-accent-soft);
+  --color-sage: var(--gce-accent);
+  --color-sage-deep: var(--gce-accent);
+  --color-violet-muted: var(--gce-depth);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+  --radius-4xl: calc(var(--radius) * 3);
+}
+
+:root {
+  /* === PALETA OFICIAL GCE — Pantone-matched, no tocar === */
+  --gce-structure: #101820;          /* Pantone Black 6 C — LA ESTRUCTURA (base) */
+  --gce-structure-soft: #1c2530;     /* tinte sutil para superficies elevadas */
+  --gce-canvas: #F4F5F0;             /* Pantone 11-0601 TCX — EL LIENZO */
+  --gce-canvas-deep: #E2E3DE;        /* tinte sutil del lienzo para separadores */
+  --gce-accent: #00B2A9;             /* Pantone 326 C — EL ADN DEL ARTISTA */
+  --gce-accent-soft: rgba(0, 178, 169, 0.12);  /* tint para fondos sutiles */
+  --gce-accent-deep: #008F88;        /* hover/active más oscuro */
+  --gce-concrete: #B1B3B3;           /* Pantone Cool Gray 4 C — EL CONCRETO */
+  --gce-concrete-soft: rgba(177, 179, 179, 0.20);
+  --gce-depth: #7F0D63;              /* Pantone 229 C — LA PROFUNDIDAD (micro-acento) */
+
+  /* shadcn semantic tokens mapeados a GCE — sitio público dark by default */
+  --background: var(--gce-structure);
+  --foreground: var(--gce-canvas);
+  --card: var(--gce-structure-soft);
+  --card-foreground: var(--gce-canvas);
+  --popover: var(--gce-structure-soft);
+  --popover-foreground: var(--gce-canvas);
+  --primary: var(--gce-accent);
+  --primary-foreground: var(--gce-structure);
+  --secondary: var(--gce-structure-soft);
+  --secondary-foreground: var(--gce-canvas);
+  --muted: var(--gce-structure-soft);
+  --muted-foreground: var(--gce-concrete);
+  --accent: var(--gce-accent);
+  --accent-foreground: var(--gce-structure);
+  --destructive: oklch(0.65 0.22 28);
+  --border: rgba(177, 179, 179, 0.18);
+  --input: rgba(177, 179, 179, 0.28);
+  --ring: var(--gce-accent);
+  --chart-1: var(--gce-accent);
+  --chart-2: var(--gce-canvas);
+  --chart-3: var(--gce-concrete);
+  --chart-4: var(--gce-depth);
+  --chart-5: var(--gce-accent-deep);
+  --radius: 0.5rem;
+  --sidebar: var(--gce-structure);
+  --sidebar-foreground: var(--gce-canvas);
+  --sidebar-primary: var(--gce-accent);
+  --sidebar-primary-foreground: var(--gce-structure);
+  --sidebar-accent: var(--gce-structure-soft);
+  --sidebar-accent-foreground: var(--gce-canvas);
+  --sidebar-border: rgba(177, 179, 179, 0.18);
+  --sidebar-ring: var(--gce-accent);
+}
+
+/* /admin queda en modo claro (es backoffice — más legible para data tabular). */
+[data-admin] {
+  --background: var(--gce-canvas);
+  --foreground: var(--gce-structure);
+  --card: #FFFFFF;
+  --card-foreground: var(--gce-structure);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--gce-structure);
+  --primary: var(--gce-accent);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--gce-canvas-deep);
+  --secondary-foreground: var(--gce-structure);
+  --muted: var(--gce-canvas-deep);
+  --muted-foreground: #5a5e62;
+  --accent: var(--gce-accent-soft);
+  --accent-foreground: var(--gce-accent-deep);
+  --border: #d8d9d4;
+  --input: #d8d9d4;
+  --ring: var(--gce-accent);
+  /* En admin sí queremos ink oscuro porque el fondo es claro */
+  --color-ink: var(--gce-structure);
+  --color-ink-soft: #5a5e62;
+  --color-cream: var(--gce-canvas);
+  --color-cream-deep: var(--gce-canvas-deep);
+  --color-bone: var(--gce-canvas);
+  --color-bone-deep: var(--gce-canvas-deep);
+  --color-teal-deep: var(--gce-accent-deep);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-satoshi);
+  }
+  html {
+    font-family: var(--font-satoshi);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), Impact, "Arial Narrow Bold", sans-serif;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+}
+
+@layer utilities {
+  /* === Utilidades oficiales GCE === */
+
+  /* Display: Anton uppercase — para titulares y manifiestos */
+  .display {
+    font-family: var(--font-display), Impact, sans-serif;
+    line-height: 0.92;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* Eyebrow técnica: Satoshi MAYÚSCULAS + tracking +200 (Manual 4.2) */
+  .eyebrow {
+    font-family: var(--font-satoshi);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    font-size: 0.7rem;
+  }
+
+  /* Badge GCE: la esquina superior-derecha redondeada del logo */
+  .gce-badge {
+    border-radius: 0;
+    border-top-right-radius: 2rem;
+  }
+  .gce-badge-filled {
+    border-radius: 0;
+    border-top-right-radius: 2rem;
+    background-color: var(--gce-accent);
+    color: var(--gce-structure);
+  }
+
+  /* Sección con fondo estructural + sutil grano de los pósters NO FAKE ART */
+  .bg-gce-structure {
+    background-color: var(--gce-structure);
+    color: var(--gce-canvas);
+  }
+  .bg-gce-canvas {
+    background-color: var(--gce-canvas);
+    color: var(--gce-structure);
+  }
+  .bg-gce-accent {
+    background-color: var(--gce-accent);
+    color: var(--gce-structure);
+  }
+  .bg-gce-hero {
+    background-color: var(--gce-structure);
+    background-image:
+      radial-gradient(ellipse at 90% 0%, rgba(0, 178, 169, 0.18), transparent 55%),
+      radial-gradient(ellipse at 0% 100%, rgba(127, 13, 99, 0.12), transparent 60%);
+  }
+
+  /* Patrón de líneas teal sobre fondo estructural — inspirado en el patrón del manual */
+  .bg-gce-pattern {
+    background-color: var(--gce-structure);
+    background-image:
+      repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 22px,
+        rgba(0, 178, 169, 0.10) 22px,
+        rgba(0, 178, 169, 0.10) 23px
+      );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Compat aliases visuales — se MAPEAN a GCE para que el código legacy no rompa.
+     Nuevas pantallas: usar bg-gce-* directamente. */
+  .bg-teal-flag { background-color: var(--gce-accent); color: var(--gce-structure); }
+  .bg-teal-tint { background-color: var(--gce-accent-soft); }
+}
+
+/* Cintillo "scrolling marquee" del slogan oficial */
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Brand duotone — mata cualquier color fuera de paleta GCE en thumbnails
+   de obras/colecciones. Conserva la forma pero elimina naranjas/rojos
+   foráneos. Hover suaviza el efecto. */
+@layer utilities {
+  .brand-duotone {
+    filter: grayscale(1) contrast(1.08) brightness(0.92);
+    transition: filter 500ms ease;
+  }
+  .group:hover .brand-duotone,
+  .brand-duotone:hover {
+    filter: grayscale(0.4) contrast(1.05) brightness(1);
+  }
+  /* Overlay teal sutil que se aplica encima de la imagen */
+  .brand-duotone-overlay {
+    background-color: var(--gce-accent);
+    mix-blend-mode: color;
+    opacity: 0.25;
+    transition: opacity 500ms ease;
+  }
+  .group:hover .brand-duotone-overlay {
+    opacity: 0.10;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   PENGUIN ENDLESS LOVE — sub-marca minimalista monocromática.
+   Se activa SOLO dentro de [data-penguin]. Paleta neutra:
+   Coal #1F1F1F · Graphite #5A5A5A · Warm Stone #C8B9A6 ·
+   Sand #E3D7C4 · Ivory #F2EEE7 · Gallery White #FAF8F3.
+   Tipografía display: serif fino (Google Sans alt — usamos Inter como fallback).
+   ──────────────────────────────────────────────────────────────────── */
+[data-penguin] {
+  --penguin-coal: #2A2A2A;
+  --penguin-graphite: #5A5A5A;
+  --penguin-warm-stone: #C8B9A6;
+  --penguin-sand: #E3D7C4;
+  --penguin-ivory: #F2EEE7;
+  --penguin-gallery-white: #FAF8F3;
+  --penguin-gold: #B8956A;
+
+  --background: var(--penguin-ivory);
+  --foreground: var(--penguin-coal);
+  --card: var(--penguin-gallery-white);
+  --card-foreground: var(--penguin-coal);
+  --primary: var(--penguin-coal);
+  --primary-foreground: var(--penguin-ivory);
+  --secondary: var(--penguin-sand);
+  --secondary-foreground: var(--penguin-coal);
+  --muted: var(--penguin-sand);
+  --muted-foreground: var(--penguin-graphite);
+  --accent: var(--penguin-warm-stone);
+  --accent-foreground: var(--penguin-coal);
+  --border: rgba(31, 31, 31, 0.10);
+  --input: rgba(31, 31, 31, 0.20);
+  --ring: var(--penguin-coal);
+}
+
+[data-penguin] body,
+[data-penguin] {
+  background-color: var(--penguin-ivory);
+  color: var(--penguin-coal);
+  font-family: "PenguinDisplay", "Inter", system-ui, sans-serif;
+  letter-spacing: 0.005em;
+}
+
+[data-penguin] h1,
+[data-penguin] h2,
+[data-penguin] h3 {
+  font-family: "PenguinSerif", "PenguinDisplay", sans-serif;
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+[data-penguin] .penguin-eyebrow {
+  font-family: "PenguinDisplay", "Inter", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--penguin-graphite);
+}
+
+[data-penguin] .penguin-display {
+  font-family: "PenguinSerif", "PenguinDisplay", sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+}
+
+/* Certificado de autenticidad (/passport) — exportación a PDF.
+   Ver Ficha Técnica y Diseño UI: Letter Landscape, forzar colores de fondo,
+   ocultar todo lo que no sea la tarjeta del certificado. */
+@media print {
+  @page {
+    /* El canvas del certificado (1123x794px) mide exacto A4 horizontal a 96dpi
+       (297mm x 210mm) — la ficha del cliente decía "Letter Landscape" en el
+       texto, pero esa medida no coincide con el resto del spec (11in=1056px,
+       no 1123px). Usamos A4 para que el certificado entre completo sin
+       recortarse ni escalarse. */
+    size: a4 landscape;
+    margin: 0;
+  }
+
+  /* `visibility: hidden` NO saca los elementos del flujo del documento — el resto
+     de la página (banda de verificación, payload firmado, historial, footer...)
+     seguía ocupando su alto real y generaba hojas de más (vacías o duplicadas por
+     el bug de position:fixed). `display: none` sí los saca del flujo — con esto
+     la única hoja que queda es la del propio tamaño del certificado. */
+  .passport-root > *:not(:has(#certificate-print-card)) {
+    display: none !important;
+  }
+
+  #certificate-print-card {
+    margin: 0 auto !important;
+    max-width: none !important;
+    border: 0 !important;
+  }
+
+  .certificate-card,
+  .certificate-card * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

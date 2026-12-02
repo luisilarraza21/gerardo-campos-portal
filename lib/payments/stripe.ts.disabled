@@ -1,0 +1,16 @@
+/**
+ * STUB — Stripe Payment Provider.
+ *
+ * NO ESTÁ ACTIVO en este sprint. Para activarlo en fase futura:
+ *   1. Renombrar este archivo a `stripe.ts`
+ *   2. Instalar `stripe` (`pnpm add stripe`)
+ *   3. Configurar STRIPE_SECRET_KEY + STRIPE_WEBHOOK_SECRET en .env
+ *   4. Implementar createCheckout con Stripe Checkout Sessions
+ *   5. Implementar verifyPayment leyendo session.payment_status
+ *   6. Crear endpoint /api/webhooks/stripe que recibe checkout.session.completed
+ *      → llama runPostPaymentHooks(order)
+ *   7. Cambiar getPaymentProvider() en lib/payments/index.ts
+ *
+ * Referencia: https://stripe.com/docs/payments/checkout/how-checkout-works
+ */
+export {};

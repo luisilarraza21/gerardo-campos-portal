@@ -1,0 +1,44 @@
+# Vercel CLI sube todos los archivos del directorio al CDN.
+# Excluir lo que NO debería ir al build.
+
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Builds locales
+.next/
+out/
+build/
+
+# Supabase local
+.branches/
+supabase/.branches/
+supabase/.temp/
+supabase/migrations/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Service worker generado en build (Vercel lo regenera)
+public/sw.js
+public/sw.js.map
+
+# Docs locales que NO necesitan ir al deploy
+docs/
+PROJECT.md
+ADDENDUM_01.md
+DEPLOYMENT.md
+AGENTS.md
+
+# Git
+.git/
