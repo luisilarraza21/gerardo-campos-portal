@@ -497,6 +497,12 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - Logos de 10 colaboraciones subidos a Storage `works/gerardo-campos/collaborations/*.webp` y enlazados en `exhibitions.image_url`; `/trabajos` los muestra sobre fondo blanco (`object-contain`). Hard Rock, Renaissance y Empresas Polar se agregaron después (15 logos en total, con Bancamiga y The Private Collections). Faltan las marcas sin logo localizable.
 - `lib/public/awards.ts` (NUEVO): premios mostrados al final de `/trabajos` ("Premios y reconocimientos"). En código porque `exhibitions_type_check` solo admite exhibition/collaboration/press. Premios Occamys 2024 cargado.
 
+### 2026-12-02 — Repositorio compartido y publicación automática
+
+- `.github/workflows/publicar.yml` (NUEVO): publica `main` en Vercel si el secreto `VERCEL_TOKEN` existe; frena los cambios de backend respecto de la etiqueta `publicado`.
+- `CONTRIBUTING.md` (NUEVO): reparto estética (Prato) / funcionamiento (Luis).
+- Este repositorio (GitHub) es la versión oficial; no publicar desde copias locales anteriores.
+
 ### 2026-11-30 — Entrega "PEL y GCE" (respaldo: tag `v1-original`)
 - Precios de obra SIEMPRE a consulta: `works/actions.ts` (`deriveSale(status)`; "en venta" se controla con el interruptor, no con el precio); ficha muestra el motivo. Los `price_usd` se conservan en la base.
 - Tienda: solo Pop Cube (`is_for_sale`), sin precio. Un objeto privado puesto en la tienda no muestra "Con dueño" ni "ya tiene dueño".

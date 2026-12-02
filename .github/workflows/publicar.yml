@@ -1,0 +1,75 @@
+name: Publicar sitio
+
+# Cada cambio en main se publica solo si toca únicamente estética.
+# La etiqueta "publicado" marca la última versión puesta en vivo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      revisado:
+        description: "Los cambios de backend ya fueron revisados: publicar igual"
+        type: boolean
+        default: false
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: team_B1bbqK4q7pHgDvIlMtPumALQ
+      VERCEL_PROJECT_ID: prj_kKXJFqfMaPW9PUjYV3PKQXONluTR
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Freno de backend
+        if: ${{ !inputs.revisado }}
+        run: |
+          if ! git rev-parse -q --verify refs/tags/publicado >/dev/null; then
+            echo "::error::Falta la etiqueta 'publicado'. No se publica."
+            exit 1
+          fi
+          PROTEGIDO='^(lib|supabase|scripts|\.github|app/api|app/admin|app/aliados|app/passport|app/brief|components/admin)/|^(proxy\.ts|next\.config\.ts|package\.json|package-lock\.json|tsconfig\.json|vercel\.json|\.vercelignore|app/sw\.ts)$|^\.env|(^|/)(actions|route)\.ts$'
+          TOCADOS=$(git diff --no-renames --name-only refs/tags/publicado HEAD | grep -E "$PROTEGIDO" || true)
+          if [ -n "$TOCADOS" ]; then
+            echo "::error::Estos cambios tocan el funcionamiento y necesitan revisión antes de publicarse:"
+            echo "$TOCADOS"
+            exit 1
+          fi
+
+      - name: Falta la llave de Vercel
+        if: ${{ env.VERCEL_TOKEN == '' }}
+        run: echo "::warning::No está configurado el secreto VERCEL_TOKEN. No se publicó nada."
+
+      - uses: actions/setup-node@v4
+        if: ${{ env.VERCEL_TOKEN != '' }}
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Revisar que el código no tenga errores
+        if: ${{ env.VERCEL_TOKEN != '' }}
+        run: |
+          npm ci
+          npx next typegen
+          npx tsc --noEmit
+
+      - name: Publicar en Vercel
+        if: ${{ env.VERCEL_TOKEN != '' }}
+        run: npx --yes vercel@52.2.0 deploy --prod --yes --token="$VERCEL_TOKEN"
+
+      - name: Marcar la versión publicada
+        if: ${{ env.VERCEL_TOKEN != '' }}
+        run: |
+          git tag -f publicado HEAD
+          git push -f origin refs/tags/publicado
