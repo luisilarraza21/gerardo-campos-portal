@@ -13,6 +13,7 @@ import {
   PRIVATE_COLLECTION_SLUG,
 } from "@/lib/public/private-collection";
 import { Link } from "@/lib/i18n/navigation";
+import { firstWorkImageBySeries, seriesCover } from "@/lib/public/series-cover";
 
 export default async function CollectionsIndex({
   params,
@@ -30,14 +31,7 @@ export default async function CollectionsIndex({
     getArtistCollections(artist.id),
     getArtistWorks(artist.id),
   ]);
-  // Portadilla de respaldo: si la serie no tiene portada cargada en el admin,
-  // se usa la obra más reciente de esa serie que tenga foto.
-  const fallbackCover = new Map<string, string>();
-  for (const w of works) {
-    if (w.collection_id && w.primary_image_url && !fallbackCover.has(w.collection_id)) {
-      fallbackCover.set(w.collection_id, w.primary_image_url);
-    }
-  }
+  const workCover = firstWorkImageBySeries(works);
 
   const eyebrow =
     locale === "en"
@@ -111,6 +105,7 @@ export default async function CollectionsIndex({
               const description =
                 locale === "en" ? c.description_en : c.description_es;
               const num = String(idx + 1).padStart(2, "0");
+              const cover = seriesCover(c.cover_image_url, workCover.get(c.id));
               const isFeatured = c.slug === "a-gran-escala";
               const href =
                 c.slug === "penguin-endless-love"
@@ -133,21 +128,17 @@ export default async function CollectionsIndex({
                       isFeatured ? "aspect-[16/9]" : "aspect-[4/3]"
                     }`}
                   >
-                    {c.cover_image_url ? (
+                    {cover.src ? (
                       <Image
-                        src={c.cover_image_url}
+                        src={cover.src}
                         alt={name}
                         fill
                         sizes="(min-width: 1024px) 33vw, 50vw"
-                        className="object-cover object-top transition duration-500 group-hover:scale-105"
-                      />
-                    ) : fallbackCover.has(c.id) ? (
-                      <Image
-                        src={fallbackCover.get(c.id) ?? ""}
-                        alt={name}
-                        fill
-                        sizes="(min-width: 1024px) 33vw, 50vw"
-                        className="bg-white object-contain p-3 transition duration-500 group-hover:scale-105"
+                        className={`transition duration-500 group-hover:scale-105 ${
+                          cover.isWork
+                            ? "bg-white object-contain p-3"
+                            : "object-cover object-top"
+                        }`}
                       />
                     ) : (
                       <div className="absolute inset-0 grid place-items-center">

@@ -13,6 +13,7 @@
  *
  * Slogan oficial: "CREANDO PARA EL FUTURO" / "NO FAKE ART".
  */
+import { firstWorkImageBySeries, seriesCover } from "@/lib/public/series-cover";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { hasLocale } from "next-intl";
@@ -77,13 +78,7 @@ export default async function ArtistHome({
   const heroWork = works.find((w) => w.slug === HERO_WORK_SLUG) ?? works[0];
   const isGerardo = slug === "gerardo-campos";
   const isEs = locale === "es";
-  // Portadilla de respaldo para series sin portada (ver /colecciones).
-  const fallbackCover = new Map<string, string>();
-  for (const w of works) {
-    if (w.collection_id && w.primary_image_url && !fallbackCover.has(w.collection_id)) {
-      fallbackCover.set(w.collection_id, w.primary_image_url);
-    }
-  }
+  const workCover = firstWorkImageBySeries(works);
 
   const headlineHero = isEs ? "CREANDO PARA EL FUTURO" : "CREATING FOR THE FUTURE";
 
@@ -248,6 +243,7 @@ export default async function ArtistHome({
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {featuredCollections.map((c) => {
                 const name = locale === "en" ? c.name_en : c.name_es;
+                const cover = seriesCover(c.cover_image_url, workCover.get(c.id));
                 return (
                   <Link
                     key={c.id}
@@ -258,9 +254,9 @@ export default async function ArtistHome({
                       className="relative aspect-[3/4] p-4"
                       style={{ backgroundColor: "#2A2A2A" }}
                     >
-                      {(c.cover_image_url ?? fallbackCover.get(c.id)) ? (
+                      {cover.src ? (
                         <Image
-                          src={c.cover_image_url ?? fallbackCover.get(c.id) ?? ""}
+                          src={cover.src}
                           alt={name}
                           fill
                           sizes="(min-width: 1024px) 33vw, 50vw"
