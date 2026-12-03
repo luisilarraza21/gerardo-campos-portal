@@ -549,7 +549,7 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - `app/[locale]/[artist]/layout.tsx`: meta descripción completa para Gerardo (antes solo el lema); los demás artistas siguen con su lema.
 - `/contacto`: se quita la cursiva del lema (BRAND.md no admite cursivas).
 - Revisado y sin cambios: los `alt=""` del sitio público son stickers, marcas de agua y patrones decorativos; las imágenes de obra y series ya llevan su título.
-- **No probado:** `tsc`/`eslint` y vista en navegador (la sesión no pudo instalar dependencias); la revisión de tipos corre en "Publicar sitio" al pasar a `main`.
+- Revisado: `tsc --noEmit` y `eslint` sin errores. **No probado:** vista en navegador.
 
 ### 2026-12-03 — Portadillas, trayectoria y colaboraciones en línea de tiempo (rama `diseno/capa-narrativa`, sin publicar)
 
@@ -558,4 +558,4 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - **`components/public/collab-timeline.tsx` (NUEVO, cliente):** colaboraciones de `/trabajos` en orden cronológico sobre un carril lateral con `scroll-snap`. La tarjeta al centro se acerca (escala y opacidad según la distancia al centro, variable CSS `--focus`), regla de años para saltar, línea de avance, flechas y contador, y debajo el detalle completo de la colaboración en foco (todas van en el HTML; se muestra una). Sin logo, la tarjeta muestra el nombre de la marca: al cargar `image_url` en el admin el logo aparece solo. Respeta movimiento reducido.
 - `trabajos/page.tsx`: el grupo de colaboraciones pasa a `CollabTimeline`; destacadas, prensa y premios siguen con la grilla anterior.
 - Se quitan dos cursivas (hero de `/historia` y de `/trabajos`): BRAND.md no las admite.
-- **No probado:** `tsc`/`eslint` ni vista en navegador (la sesión no pudo instalar dependencias).
+- Revisado: `tsc --noEmit` y `eslint` sin errores. **No probado:** vista en navegador.
