@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { PENGUIN_SHOP_URL } from "@/lib/public/penguin-links";
 import { NewsletterForm } from "./newsletter-form";
@@ -17,20 +17,19 @@ export function ArtistFooter({
   instagram?: string | null;
   email?: string | null;
 }) {
-  const locale = useLocale();
   const pathname = usePathname();
   const t = useTranslations("footer");
   const tNews = useTranslations("newsletter");
   const isGerardo = artistSlug === "gerardo-campos";
 
   return (
-    <footer className="relative mt-24 overflow-hidden border-t-4 border-teal bg-ink text-bone">
+    <footer aria-label={t("label")} className="relative mt-24 overflow-hidden border-t-4 border-teal bg-ink text-bone">
       <div className="mx-auto max-w-6xl px-4 py-14">
-        <nav className="mb-10 flex flex-wrap gap-x-6 gap-y-3 border-b border-bone/15 pb-8 text-xs font-semibold uppercase tracking-[0.18em] text-bone/80">
+        <nav aria-label={t("navLabel")} className="mb-10 flex flex-wrap gap-x-6 gap-y-3 border-b border-bone/15 pb-8 text-xs font-semibold uppercase tracking-[0.18em] text-bone/80">
           {[
-            ["tienda", locale === "en" ? "Collect" : "Coleccionar"],
-            ["eventos", "Agenda"],
-            ["contacto", locale === "en" ? "Contact" : "Contacto"],
+            ["tienda", t("collect")],
+            ["eventos", t("agenda")],
+            ["contacto", t("contact")],
           ].map(([path, label]) =>
             // En la página de Penguin, "Coleccionar" lleva a su propio sitio.
             path === "tienda" && pathname.endsWith("/penguin") ? (
@@ -50,7 +49,7 @@ export function ArtistFooter({
               rel="noreferrer"
               className="transition hover:text-teal"
             >
-              {locale === "en" ? "Catalog (PDF)" : "Catálogo (PDF)"}
+              {t("catalog")}
             </a>
           )}
         </nav>
@@ -68,7 +67,7 @@ export function ArtistFooter({
               <div className="display text-3xl text-bone">{artistName}</div>
             )}
             <p className="mt-4 max-w-xs text-xs leading-relaxed text-bone/55">
-              SUEÑOS, INGENIERÍA Y ARTE CONTEMPORÁNEO.
+              {t("tagline")}
             </p>
             <p className="mt-6 text-[10px] uppercase tracking-[0.18em] text-bone/35">
               {t("poweredBy")}{" "}
@@ -80,7 +79,7 @@ export function ArtistFooter({
 
           <div>
             <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-teal">
-              Contacto
+              {t("contact")}
             </div>
             <div className="flex flex-col gap-2 text-sm">
               {email && (

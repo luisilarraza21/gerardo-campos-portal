@@ -539,3 +539,14 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - `components/public/line-thread.tsx` (NUEVO): línea animada entre secciones; respeta movimiento reducido.
 - Contacto muestra la pieza consultada; tienda sin carrito flotante.
 - Fusionado a master y publicado el 2026-11-30 por pedido de Luis. Versión anterior: tag local `v2-antes-rediseno`.
+
+### 2026-12-02 — Idioma y accesibilidad (rama `diseno/capa-narrativa`, sin publicar)
+
+- Respaldo previo: rama `respaldo/original-2026-12-02` (= etiqueta `publicado`, commit `6de6d53`).
+- Marquesina de portada, lema de `/contacto`, `/tienda/checkout` y `/tienda/gracias`: ya no salen en español en la versión inglesa.
+- `components/public/artist-footer.tsx`: lema, "Contacto", menú secundario y catálogo pasan a `messages/*` (`footer.tagline`, `contact`, `collect`, `agenda`, `catalog`, `label`, `navLabel`); `aria-label` en pie y menú secundario.
+- `components/public/artist-nav.tsx`: botón del menú móvil con nombre traducido (`common.menu` / `common.close`) y `aria-expanded`; selector de idioma con `aria-label` y `lang`.
+- `app/[locale]/[artist]/layout.tsx`: meta descripción completa para Gerardo (antes solo el lema); los demás artistas siguen con su lema.
+- `/contacto`: se quita la cursiva del lema (BRAND.md no admite cursivas).
+- Revisado y sin cambios: los `alt=""` del sitio público son stickers, marcas de agua y patrones decorativos; las imágenes de obra y series ya llevan su título.
+- **No probado:** `tsc`/`eslint` y vista en navegador (la sesión no pudo instalar dependencias); la revisión de tipos corre en "Publicar sitio" al pasar a `main`.

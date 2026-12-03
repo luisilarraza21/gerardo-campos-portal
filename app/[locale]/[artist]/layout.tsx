@@ -50,12 +50,20 @@ export async function generateMetadata({
   if (!artist) return { title: "—" };
 
   const tagline = locale === "en" ? artist.tagline_en : artist.tagline_es;
+  // El lema solo ("Creando para el futuro") no describe el sitio en buscadores
+  // ni al compartir el enlace: Gerardo lleva una descripción completa.
+  const description =
+    slug === "gerardo-campos"
+      ? locale === "en"
+        ? "Gerardo Campos, contemporary visual artist from Caracas: paintings, sculptures and large-scale murals between street art and neo pop. Certified original work, brand collaborations and live art."
+        : "Gerardo Campos, artista visual contemporáneo de Caracas: lienzos, esculturas y murales de gran formato entre el street art y el neo pop. Obra original certificada, colaboraciones con marcas y arte en vivo."
+      : (tagline ?? undefined);
   return {
     title: { default: artist.name, template: `%s · ${artist.name}` },
-    description: tagline ?? undefined,
+    description,
     openGraph: {
       title: artist.name,
-      description: tagline ?? undefined,
+      description,
       type: "website",
       locale,
     },

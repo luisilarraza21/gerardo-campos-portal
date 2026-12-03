@@ -163,6 +163,13 @@
   },
   "footer": {
     "poweredBy": "Marca + certificación digital por",
-    "viewCertificate": "Ver certificado"
+    "viewCertificate": "Ver certificado",
+    "label": "Pie de página",
+    "navLabel": "Menú secundario",
+    "tagline": "SUEÑOS, INGENIERÍA Y ARTE CONTEMPORÁNEO.",
+    "collect": "Coleccionar",
+    "agenda": "Agenda",
+    "contact": "Contacto",
+    "catalog": "Catálogo (PDF)"
   }
 }

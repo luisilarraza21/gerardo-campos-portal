@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 export function ArtistNav({ artistName }: { artistName: string }) {
   const t = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const locale = useLocale();
   const pathname = usePathname();
   const params = useParams<{ artist: string }>();
@@ -81,6 +82,8 @@ export function ArtistNav({ artistName }: { artistName: string }) {
           <Link
             href={pathname}
             locale={otherLocale}
+            aria-label={otherLocale === "en" ? "English" : "Español"}
+            lang={otherLocale}
             className="ml-2 rounded-full border border-teal/40 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-deep hover:border-teal hover:bg-teal-soft"
           >
             {otherLocale}
@@ -99,9 +102,10 @@ export function ArtistNav({ artistName }: { artistName: string }) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           className="rounded-md p-2 text-bone"
-          aria-label="menu"
+          aria-label={open ? tCommon("close") : tCommon("menu")}
+          aria-expanded={open}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             {open ? (
               <path
                 d="M6 6l12 12M6 18L18 6"

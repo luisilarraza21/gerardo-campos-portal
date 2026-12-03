@@ -163,6 +163,13 @@
   },
   "footer": {
     "poweredBy": "Brand + digital certification by",
-    "viewCertificate": "View certificate"
+    "viewCertificate": "View certificate",
+    "label": "Footer",
+    "navLabel": "Secondary menu",
+    "tagline": "DREAMS, ENGINEERING AND CONTEMPORARY ART.",
+    "collect": "Collect",
+    "agenda": "Agenda",
+    "contact": "Contact",
+    "catalog": "Catalog (PDF)"
   }
 }

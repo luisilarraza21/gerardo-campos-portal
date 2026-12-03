@@ -163,7 +163,7 @@ export default async function ArtistHome({
                   key={i}
                   className="display text-3xl text-gce-structure sm:text-5xl"
                 >
-                  CREANDO PARA EL FUTURO
+                  {headlineHero}
                   <span className="mx-6 text-gce-structure/50">✦</span>
                 </span>
               ))}
