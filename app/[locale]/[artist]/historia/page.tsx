@@ -26,9 +26,13 @@ export default async function HistoryPage({
   if (!artist) notFound();
 
   const t = await getTranslations("about");
-  const exhibitions = (await getArtistExhibitions(artist.id)).filter(
-    (e) => e.type === "exhibition",
-  );
+  // Trayectoria del año más antiguo al más reciente (pedido del 03/12/2026).
+  // Las fechas son "AAAA-MM-DD": se ordenan como texto; sin fecha, al final.
+  const exhibitions = (await getArtistExhibitions(artist.id))
+    .filter((e) => e.type === "exhibition")
+    .sort((a, b) =>
+      (a.start_date ?? "9999").localeCompare(b.start_date ?? "9999"),
+    );
 
   const bio = locale === "en" ? artist.bio_en : artist.bio_es;
   const isEn = locale === "en";
@@ -79,7 +83,7 @@ export default async function HistoryPage({
             <h1 className="display text-5xl text-bone text-balance sm:text-7xl lg:text-8xl">
               {headline}
             </h1>
-            <p className="text-lg italic leading-relaxed text-bone/75">
+            <p className="text-lg leading-relaxed text-bone/75">
               {t("title")} — {artist.name}
               {artist.tagline_es && !isEn ? ` · ${artist.tagline_es}` : ""}
               {artist.tagline_en && isEn ? ` · ${artist.tagline_en}` : ""}

@@ -6,6 +6,7 @@ import { routing } from "@/lib/i18n/routing";
 import {
   getArtistBySlug,
   getArtistCollections,
+  getArtistWorks,
 } from "@/lib/public/artist-data";
 import {
   PRIVATE_COLLECTION_ROUTE,
@@ -25,7 +26,18 @@ export default async function CollectionsIndex({
   if (!artist) notFound();
 
   const t = await getTranslations("collections");
-  const collections = await getArtistCollections(artist.id);
+  const [collections, works] = await Promise.all([
+    getArtistCollections(artist.id),
+    getArtistWorks(artist.id),
+  ]);
+  // Portadilla de respaldo: si la serie no tiene portada cargada en el admin,
+  // se usa la obra más reciente de esa serie que tenga foto.
+  const fallbackCover = new Map<string, string>();
+  for (const w of works) {
+    if (w.collection_id && w.primary_image_url && !fallbackCover.has(w.collection_id)) {
+      fallbackCover.set(w.collection_id, w.primary_image_url);
+    }
+  }
 
   const eyebrow =
     locale === "en"
@@ -128,6 +140,14 @@ export default async function CollectionsIndex({
                         fill
                         sizes="(min-width: 1024px) 33vw, 50vw"
                         className="object-cover object-top transition duration-500 group-hover:scale-105"
+                      />
+                    ) : fallbackCover.has(c.id) ? (
+                      <Image
+                        src={fallbackCover.get(c.id) ?? ""}
+                        alt={name}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, 50vw"
+                        className="bg-white object-contain p-3 transition duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="absolute inset-0 grid place-items-center">

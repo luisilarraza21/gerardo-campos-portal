@@ -77,6 +77,13 @@ export default async function ArtistHome({
   const heroWork = works.find((w) => w.slug === HERO_WORK_SLUG) ?? works[0];
   const isGerardo = slug === "gerardo-campos";
   const isEs = locale === "es";
+  // Portadilla de respaldo para series sin portada (ver /colecciones).
+  const fallbackCover = new Map<string, string>();
+  for (const w of works) {
+    if (w.collection_id && w.primary_image_url && !fallbackCover.has(w.collection_id)) {
+      fallbackCover.set(w.collection_id, w.primary_image_url);
+    }
+  }
 
   const headlineHero = isEs ? "CREANDO PARA EL FUTURO" : "CREATING FOR THE FUTURE";
 
@@ -251,9 +258,9 @@ export default async function ArtistHome({
                       className="relative aspect-[3/4] p-4"
                       style={{ backgroundColor: "#2A2A2A" }}
                     >
-                      {c.cover_image_url ? (
+                      {(c.cover_image_url ?? fallbackCover.get(c.id)) ? (
                         <Image
-                          src={c.cover_image_url}
+                          src={c.cover_image_url ?? fallbackCover.get(c.id) ?? ""}
                           alt={name}
                           fill
                           sizes="(min-width: 1024px) 33vw, 50vw"

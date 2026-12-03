@@ -9,6 +9,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/lib/i18n/routing";
 import { AWARDS } from "@/lib/public/awards";
 import {
+  CollabTimeline,
+  type CollabItem,
+} from "@/components/public/collab-timeline";
+import {
   getArtistBySlug,
   getArtistExhibitions,
 } from "@/lib/public/artist-data";
@@ -31,9 +35,12 @@ export default async function WorksMilestonesPage({
   const tAbout = await getTranslations("about");
 
   const exhibitions = await getArtistExhibitions(artist.id);
-  const collaborations = exhibitions.filter(
-    (e) => e.type === "collaboration",
-  );
+  // Colaboraciones en orden cronológico (de la más antigua a la más reciente).
+  const collaborations = exhibitions
+    .filter((e) => e.type === "collaboration")
+    .sort((a, b) =>
+      (a.start_date ?? "9999").localeCompare(b.start_date ?? "9999"),
+    );
   const press = exhibitions.filter((e) => e.type === "press");
   const featured = exhibitions.filter(
     (e) => e.is_featured && e.type === "exhibition",
@@ -47,6 +54,21 @@ export default async function WorksMilestonesPage({
   const isEs = locale === "es";
   const eyebrow = isEs ? "02 · COLABORACIONES Y PRENSA" : "02 · COLLABORATIONS & PRESS";
   const headline = isEs ? "COLABORACIONES" : "COLLABORATIONS";
+
+  const timelineItems: CollabItem[] = collaborations.map((e) => ({
+    id: e.id,
+    title: e.title,
+    partner: e.partner,
+    year: e.start_date ? Number(e.start_date.slice(0, 4)) : null,
+    place: [e.venue, e.city, e.country].filter(Boolean).join(" · "),
+    description: isEs
+      ? e.description_es
+      : (e.description_en ?? e.description_es),
+    imageUrl: e.image_url,
+    externalUrl: e.external_url,
+  }));
+  const firstYear = timelineItems.find((i) => i.year !== null)?.year;
+  const lastYear = [...timelineItems].reverse().find((i) => i.year !== null)?.year;
 
   const chipCollab = isEs ? "COLABORACIÓN" : "COLLABORATION";
   const chipPress = "PRESS";
@@ -85,7 +107,7 @@ export default async function WorksMilestonesPage({
           <h1 className="mt-4 display text-5xl text-bone sm:text-7xl text-balance">
             {headline}
           </h1>
-          <p className="mt-6 max-w-2xl italic text-bone/75">
+          <p className="mt-6 max-w-2xl text-bone/75">
             {t("subtitle")}
           </p>
         </div>
@@ -123,15 +145,38 @@ export default async function WorksMilestonesPage({
                   isEs={isEs}
                 />
               )}
-              {collaborations.length > 0 && (
-                <Group
-                  title={tAbout("collaborations")}
-                  items={collaborations}
-                  partnerLabel={t("partner")}
-                  variant="collaboration"
-                  chipLabel={chipCollab}
-                  isEs={isEs}
-                />
+              {timelineItems.length > 0 && (
+                <div>
+                  <div className="mb-6 flex items-baseline justify-between gap-4 border-b-2 border-gce-concrete/15 pb-3">
+                    <h2 className="display text-2xl uppercase text-bone sm:text-3xl">
+                      {tAbout("collaborations")}
+                      {firstYear && lastYear && firstYear !== lastYear && (
+                        <span className="ml-3 text-gce-accent">
+                          {firstYear}–{lastYear}
+                        </span>
+                      )}
+                    </h2>
+                    <span className="eyebrow text-gce-accent">
+                      {String(timelineItems.length).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <CollabTimeline
+                    items={timelineItems}
+                    labels={{
+                      region: isEs
+                        ? "Colaboraciones en orden cronológico"
+                        : "Collaborations in chronological order",
+                      hint: isEs
+                        ? "Desliza para recorrer los años"
+                        : "Swipe to travel through the years",
+                      previous: isEs ? "Colaboración anterior" : "Previous collaboration",
+                      next: isEs ? "Colaboración siguiente" : "Next collaboration",
+                      years: isEs ? "Ir a un año" : "Jump to a year",
+                      viewProject: isEs ? "Ver proyecto" : "View project",
+                      noDate: isEs ? "Sin fecha" : "Undated",
+                    }}
+                  />
+                </div>
               )}
               {press.length > 0 && (
                 <Group
