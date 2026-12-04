@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
     ],
   },
   images: {
+    // 4-dic-2026: se agotó el cupo gratis de transformaciones de Vercel (402).
+    // Las fotos se sirven tal cual; falta hacer copias livianas para la tienda.
+    unoptimized: true,
     remotePatterns: [
       // Supabase local
       { protocol: "http", hostname: "127.0.0.1", port: "54321" },
