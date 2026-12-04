@@ -183,7 +183,7 @@ export default async function ThanksPage({
             {certifiedLabel}
           </p>
           <p className="mt-3 text-sm text-bone/65">
-            CREANDO PARA EL FUTURO
+            {isEn ? "CREATING FOR THE FUTURE" : "CREANDO PARA EL FUTURO"}
           </p>
         </div>
       </section>

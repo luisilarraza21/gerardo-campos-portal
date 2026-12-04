@@ -176,8 +176,8 @@ export default async function ContactPage({
                   className="object-cover"
                 />
               </div>
-              <p className="italic text-bone/75">
-                &ldquo;Creando para el futuro&rdquo;
+              <p className="text-bone/75">
+                &ldquo;{locale === "en" ? "Creating for the future" : "Creando para el futuro"}&rdquo;
               </p>
             </div>
           </div>
@@ -208,7 +208,7 @@ export default async function ContactPage({
             />
           </div>
           <p className="display text-3xl text-bone sm:text-5xl">
-            CREANDO PARA EL FUTURO
+            {locale === "en" ? "CREATING FOR THE FUTURE" : "CREANDO PARA EL FUTURO"}
           </p>
         </div>
       </section>

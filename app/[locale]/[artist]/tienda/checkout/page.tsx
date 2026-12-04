@@ -122,7 +122,7 @@ export default async function CheckoutPage({
               </span>
             </div>
             <p className="mt-4 text-xs text-bone/55">
-              CREANDO PARA EL FUTURO
+              {isEs ? "CREANDO PARA EL FUTURO" : "CREATING FOR THE FUTURE"}
             </p>
           </aside>
         </div>

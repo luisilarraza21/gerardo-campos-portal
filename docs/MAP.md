@@ -539,3 +539,23 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - `components/public/line-thread.tsx` (NUEVO): línea animada entre secciones; respeta movimiento reducido.
 - Contacto muestra la pieza consultada; tienda sin carrito flotante.
 - Fusionado a master y publicado el 2026-11-30 por pedido de Luis. Versión anterior: tag local `v2-antes-rediseno`.
+
+### 2026-12-02 — Idioma y accesibilidad (rama `diseno/capa-narrativa`, publicado el 2026-12-03)
+
+- Respaldo previo: rama `respaldo/original-2026-12-02` (= etiqueta `publicado`, commit `6de6d53`).
+- Marquesina de portada, lema de `/contacto`, `/tienda/checkout` y `/tienda/gracias`: ya no salen en español en la versión inglesa.
+- `components/public/artist-footer.tsx`: lema, "Contacto", menú secundario y catálogo pasan a `messages/*` (`footer.tagline`, `contact`, `collect`, `agenda`, `catalog`, `label`, `navLabel`); `aria-label` en pie y menú secundario.
+- `components/public/artist-nav.tsx`: botón del menú móvil con nombre traducido (`common.menu` / `common.close`) y `aria-expanded`; selector de idioma con `aria-label` y `lang`.
+- `app/[locale]/[artist]/layout.tsx`: meta descripción completa para Gerardo (antes solo el lema); los demás artistas siguen con su lema.
+- `/contacto`: se quita la cursiva del lema (BRAND.md no admite cursivas).
+- Revisado y sin cambios: los `alt=""` del sitio público son stickers, marcas de agua y patrones decorativos; las imágenes de obra y series ya llevan su título.
+- Revisado: `tsc --noEmit` y `eslint` sin errores. **No probado:** vista en navegador.
+
+### 2026-12-03 — Portadillas, trayectoria y colaboraciones en línea de tiempo (rama `diseno/capa-narrativa`, publicado el 2026-12-03)
+
+- **Portadillas de series:** `lib/public/series-cover.ts` (NUEVO). En `colecciones/page.tsx` y el bloque "01 · Series" de la portada, la obra más reciente de la serie con foto (sobre blanco, `object-contain`) reemplaza la portada cuando esta falta o es un patrón de marca (`/brand/gerardo-campos/instagram/HD-0N`, el caso de Icon Pop, Pop & Street y Abstracta en producción). Una portada que sea foto de obra se respeta. Verificado en producción el 03/12: Icon Pop tiene 3 obras (toma Obra 40); **Pop & Street y Abstracta tienen 0 obras**, así que siguen con el patrón hasta asignarles obras en el admin.
+- **Trayectoria (`/historia`):** exhibiciones ordenadas del año más antiguo al más reciente (orden hecho en la página; `getArtistExhibitions` no cambia).
+- **`components/public/collab-timeline.tsx` (NUEVO, cliente):** colaboraciones de `/trabajos` en orden cronológico sobre un carril lateral con `scroll-snap`. La tarjeta al centro se acerca (escala y opacidad según la distancia al centro, variable CSS `--focus`), regla de años para saltar, línea de avance, flechas y contador, y debajo el detalle completo de la colaboración en foco (todas van en el HTML; se muestra una). Sin logo, la tarjeta muestra el nombre de la marca: al cargar `image_url` en el admin el logo aparece solo. Respeta movimiento reducido.
+- `trabajos/page.tsx` (datos de producción al 03/12: 26 colaboraciones 2020–2025, 10 sin logo): el grupo de colaboraciones pasa a `CollabTimeline`; destacadas, prensa y premios siguen con la grilla anterior.
+- Se quitan dos cursivas (hero de `/historia` y de `/trabajos`): BRAND.md no las admite.
+- Revisado: `tsc --noEmit` y `eslint` sin errores. **No probado:** vista en navegador.
