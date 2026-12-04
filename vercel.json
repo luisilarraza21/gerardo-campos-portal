@@ -3,7 +3,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.gerardocamposestudio.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gerardocamposestudio.com"
+        }
+      ],
       "destination": "https://gerardocamposestudio.com/:path*",
       "permanent": true
     }
@@ -12,6 +17,10 @@
     {
       "path": "/api/cron/post-event-emails",
       "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/cron/instagram-refresh",
+      "schedule": "30 9 * * 1"
     }
   ]
 }

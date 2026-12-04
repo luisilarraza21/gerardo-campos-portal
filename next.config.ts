@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.in" },
       // Placeholder de imágenes de muestra
       { protocol: "https", hostname: "placehold.co" },
+      // Diario de Instagram (lib/public/instagram.ts)
+      { protocol: "https", hostname: "*.cdninstagram.com" },
+      { protocol: "https", hostname: "*.fbcdn.net" },
     ],
   },
   experimental: {

@@ -27,6 +27,7 @@ import {
 import { getArtistExperiences } from "@/lib/public/experiences-data";
 import { Link } from "@/lib/i18n/navigation";
 import { LineThread } from "@/components/public/line-thread";
+import { getInstagramPosts } from "@/lib/public/instagram";
 
 const HD_TILES = [
   "/brand/gerardo-campos/instagram/HD-01.jpg",
@@ -68,10 +69,12 @@ export default async function ArtistHome({
   if (!artist) notFound();
   const t = await getTranslations("home");
 
-  const [collections, works, experiences] = await Promise.all([
+  const [collections, works, experiences, instagramPosts] = await Promise.all([
     getArtistCollections(artist.id),
     getArtistWorks(artist.id),
     getArtistExperiences(artist.id),
+    // Diario: solo Gerardo tiene Instagram conectado. [] = imágenes fijas.
+    slug === "gerardo-campos" ? getInstagramPosts(artist.id, 6) : Promise.resolve([]),
   ]);
 
   // Obra de portada (mientras llega el video del taller).
@@ -457,13 +460,70 @@ export default async function ArtistHome({
               href="https://instagram.com/gerardoecampos"
               target="_blank"
               rel="noreferrer"
-              className="hidden border-2 border-gce-canvas/30 px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-gce-canvas transition hover:border-gce-accent hover:text-gce-accent"
+              className="inline-flex border-2 border-gce-canvas/30 px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-gce-canvas transition hover:border-gce-accent hover:text-gce-accent"
             >
               @gerardoecampos →
             </a>
           </div>
 
-          <div>
+          {instagramPosts.length > 0 ? (
+            // Publicaciones reales, de la más reciente a la más antigua.
+            // Se refrescan solas cada hora (lib/public/instagram.ts).
+            <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {instagramPosts.map((post) => {
+                const date = new Intl.DateTimeFormat(isEs ? "es-VE" : "en-US", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                  timeZone: "America/Caracas",
+                }).format(new Date(post.timestamp));
+                const caption = post.caption.replace(/\s+/g, " ").trim();
+                const excerpt =
+                  caption.length > 110 ? `${caption.slice(0, 110).trimEnd()}…` : caption;
+                const kindLabel =
+                  post.kind === "video"
+                    ? isEs ? "Video" : "Video"
+                    : post.kind === "carousel"
+                      ? isEs ? "Carrusel" : "Carousel"
+                      : null;
+                return (
+                  <li key={post.id}>
+                    <a
+                      href={post.permalink}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${isEs ? "Ver en Instagram" : "View on Instagram"}: ${date}${excerpt ? ` — ${excerpt}` : ""}`}
+                      className="group relative block aspect-square overflow-hidden border-2 border-gce-concrete/15 transition hover:-translate-y-0.5 hover:border-gce-accent focus-visible:border-gce-accent gce-badge"
+                    >
+                      <Image
+                        src={post.imageUrl}
+                        alt=""
+                        fill
+                        sizes="(min-width: 640px) 33vw, 50vw"
+                        className="object-cover transition duration-500 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                      {kindLabel && (
+                        <span className="absolute right-2 top-2 bg-gce-structure/85 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gce-canvas">
+                          {kindLabel}
+                        </span>
+                      )}
+                      {/* Fecha siempre visible; el texto aparece al pasar o enfocar. */}
+                      <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-gce-structure/85 p-3 text-left">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gce-accent">
+                          {date}
+                        </span>
+                        {excerpt && (
+                          <span className="hidden text-xs leading-snug text-bone/85 group-hover:block group-focus-visible:block">
+                            {excerpt}
+                          </span>
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {HD_TILES.map((src, i) => {
                 return (
@@ -485,7 +545,7 @@ export default async function ArtistHome({
                 );
               })}
             </div>
-          </div>
+          )}
         </section>
       )}
 
