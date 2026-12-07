@@ -109,7 +109,7 @@
   <!-- CONFIGURATOR -->
   <section class="collection" id="coleccion">
     <div class="collection-head">
-      <h2 class="section-title" data-i18n="col.title">Haz tu promesa</h2>
+      <h2 class="section-title" data-i18n="col.title">Haz tu promesa.</h2>
       <p class="section-intro" data-i18n="col.intro"></p>
     </div>
 
@@ -124,21 +124,6 @@
           <p class="plinth-words" id="plinthWords" aria-live="polite"></p>
           <p class="plinth-line" id="plinthLine"></p>
         </div>
-        <figure class="scale">
-          <svg viewBox="0 0 240 120" role="img" aria-labelledby="scaleCaption" class="scale-svg">
-            <line x1="8" y1="110" x2="232" y2="110" class="scale-ground"/>
-            <g class="scale-person">
-              <circle cx="70" cy="22" r="8"/>
-              <path d="M58 34 h24 l5 40 h-7 l-2 36 h-7 l-1-30 h-2 l-1 30 h-7 l-2-36 h-7 z"/>
-            </g>
-            <text x="70" y="10" class="scale-label" id="scalePersonLabel" text-anchor="middle">1,75 m</text>
-            <g id="scalePenguin" class="scale-penguin">
-              <path id="scalePenguinPath" d=""/>
-            </g>
-            <text id="scalePenguinLabel" x="160" y="100" class="scale-label" text-anchor="middle">48 cm</text>
-          </svg>
-          <figcaption id="scaleCaption" data-i18n="scale.caption">Altura frente a una persona de 1,75 m</figcaption>
-        </figure>
       </div>
 
       <form class="choices" id="configForm" novalidate>
@@ -157,6 +142,10 @@
           <legend data-i18n="q.size">¿Dónde va a vivir?</legend>
           <div class="sizes" id="sizeOptions"></div>
           <p class="help" id="sizeNote" data-i18n="size.note"></p>
+          <figure class="scale" id="scaleScene">
+            <svg viewBox="0 0 320 180" role="img" aria-labelledby="scaleCaption" class="scale-svg" id="scaleSvg"></svg>
+            <figcaption id="scaleCaption"></figcaption>
+          </figure>
         </fieldset>
 
         <fieldset class="choice">
@@ -214,13 +203,11 @@
       <button type="button" class="btn btn-ghost btn-small heart-toggle" id="heartToggle" aria-pressed="false" data-i18n="heart.dock">Unir el corazón</button>
     </div>
     <div class="awaken-copy">
-      <h2 class="section-title" data-i18n="awaken.title">Tu pingüino despierta</h2>
+      <h2 class="section-title" data-i18n="awaken.title">Tu pingüino despierta.</h2>
       <p data-i18n="awaken.p1"></p>
-      <p data-i18n="awaken.p2"></p>
       <ol class="awaken-steps">
         <li data-i18n="awaken.s1"></li>
         <li data-i18n="awaken.s2"></li>
-        <li data-i18n="awaken.s3"></li>
       </ol>
       <p class="help" data-i18n="awaken.note"></p>
       <a class="btn btn-ghost btn-small awaken-visit" href="mundo.html" data-i18n="awaken.visit">Visitar la isla</a>
@@ -235,7 +222,7 @@
     <div class="artist-copy">
       <p class="artist-kicker">The Artist</p>
       <h2 class="section-title">Gerardo Campos</h2>
-      <p class="artist-role" data-i18n="artist.role">Artista y diseñador venezolano</p>
+      <p class="artist-role" data-i18n="artist.role">Artista contemporáneo y diseñador</p>
       <p data-i18n="artist.p1"></p>
       <p data-i18n="artist.p2"></p>
       <a class="link" href="https://instagram.com/gerardoecampos" target="_blank" rel="noopener">@gerardoecampos</a>
@@ -264,7 +251,7 @@
   <!-- MERCH -->
   <section class="merch" id="merch">
     <div class="merch-head">
-      <h2 class="section-title" data-i18n="merch.title">Merch</h2>
+      <h2 class="section-title" data-i18n="merch.title">Ediciones de Estudio</h2>
       <p class="section-intro" data-i18n="merch.intro"></p>
     </div>
     <ul class="merch-grid">
@@ -273,7 +260,7 @@
           <svg viewBox="0 0 200 200"><path class="mv-fill" d="M70 38 L52 44 L24 66 L40 92 L56 82 L56 168 L144 168 L144 82 L160 92 L176 66 L148 44 L130 38 C126 52 114 60 100 60 C86 60 74 52 70 38 Z"/></svg>
           <img src="img/logo-white.png" alt="" class="mv-mark mv-mark-tee">
         </div>
-        <h3 data-i18n="merch.tee">Camiseta Endless Love</h3>
+        <h3 data-i18n="merch.tee">Camiseta Endless Summer</h3>
         <p data-i18n="merch.tee.d"></p>
         <button type="button" class="btn btn-ghost btn-small js-merch" data-item="tee" data-i18n="merch.cta">Reservar</button>
       </li>
@@ -282,26 +269,9 @@
           <svg viewBox="0 0 200 200"><path class="mv-line" d="M78 70 C78 34 122 34 122 70" fill="none"/><path class="mv-fill" d="M48 70 L152 70 L160 176 L40 176 Z"/></svg>
           <img src="img/logo-white.png" alt="" class="mv-mark mv-mark-tote">
         </div>
-        <h3 data-i18n="merch.tote">Tote</h3>
+        <h3 data-i18n="merch.tote">Tote Endless Summer</h3>
         <p data-i18n="merch.tote.d"></p>
         <button type="button" class="btn btn-ghost btn-small js-merch" data-item="tote" data-i18n="merch.cta">Reservar</button>
-      </li>
-      <li class="merch-item">
-        <div class="merch-visual" aria-hidden="true">
-          <svg viewBox="0 0 200 200"><path class="mv-fill" d="M44 120 C44 70 70 50 100 50 C130 50 156 70 156 120 Z"/><path class="mv-fill mv-brim" d="M40 118 L176 118 C184 118 186 132 176 134 L40 134 C34 134 34 118 40 118 Z"/></svg>
-          <img src="img/logo-white.png" alt="" class="mv-mark mv-mark-cap">
-        </div>
-        <h3 data-i18n="merch.cap">Gorra</h3>
-        <p data-i18n="merch.cap.d"></p>
-        <button type="button" class="btn btn-ghost btn-small js-merch" data-item="cap" data-i18n="merch.cta">Reservar</button>
-      </li>
-      <li class="merch-item">
-        <div class="merch-visual merch-visual-pin" aria-hidden="true">
-          <img src="img/heart.png" alt="" class="mv-heart">
-        </div>
-        <h3 data-i18n="merch.pin">Pin del corazón</h3>
-        <p data-i18n="merch.pin.d"></p>
-        <button type="button" class="btn btn-ghost btn-small js-merch" data-item="pin" data-i18n="merch.cta">Reservar</button>
       </li>
     </ul>
   </section>

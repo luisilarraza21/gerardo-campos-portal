@@ -54,6 +54,17 @@ const nextConfig: NextConfig = {
       { source: "/pel", destination: "/pel/index.html", permanent: false },
     ];
   },
+  async rewrites() {
+    // Las obras certificadas (PEL-0001…) se publican en el sitio de Rafael, que
+    // es el destino de los chips. La isla y el certificado de /pel las leen de
+    // ahí, por el mismo origen, para no tener dos copias de los datos.
+    return [
+      {
+        source: "/pel/obras/:file",
+        destination: "https://penguin-endless-love.vercel.app/obras/:file",
+      },
+    ];
+  },
   async headers() {
     const csp = [
       "default-src 'self'",
@@ -62,9 +73,8 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.in https://placehold.co http://127.0.0.1:54321 http://localhost:54321",
       "font-src 'self' data:",
       "connect-src 'self' https://*.supabase.co https://*.supabase.in wss://*.supabase.co http://127.0.0.1:54321 ws://127.0.0.1:54321",
-      // /penguin muestra el sitio de Penguin en una ventana: la copia del
-      // portal (/pel) y la isla viva del sitio de Rafael.
-      "frame-src 'self' https://penguin-endless-love.vercel.app",
+      // /penguin muestra el sitio de Penguin (/pel, mismo origen) en una ventana.
+      "frame-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",

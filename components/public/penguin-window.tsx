@@ -9,7 +9,8 @@
  *   llegan a /admin/penguin. El modo `embed` (script en el <head> de esas
  *   páginas) oculta su cabecera, su pie y "El artista", y avisa por
  *   postMessage cuando un enlace interno pide cambiar de pestaña.
- * - La isla → el sitio vivo de Rafael, donde están los pingüinos bautizados.
+ * - La isla → `/pel/mundo.html?embed=1`. Sus obras (los pingüinos bautizados)
+ *   llegan del sitio de Rafael por la reescritura `/pel/obras/*` de next.config.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -34,21 +35,17 @@ function isView(v: unknown): v is View {
 
 export function PenguinWindow({
   locale,
-  islandUrl,
   labels,
 }: {
   locale: string;
-  islandUrl: string;
   labels: PenguinWindowLabels;
 }) {
   const [view, setView] = useState<View>("love");
   const frame = useRef<HTMLIFrameElement>(null);
   const root = useRef<HTMLDivElement>(null);
 
-  const src =
-    view === "isla"
-      ? islandUrl
-      : `/pel/${view === "summer" ? "summer" : "index"}.html?embed=1&lang=${locale === "en" ? "en" : "es"}`;
+  const page = view === "isla" ? "mundo" : view === "summer" ? "summer" : "index";
+  const src = `/pel/${page}.html?embed=1&lang=${locale === "en" ? "en" : "es"}`;
 
   const show = useCallback((v: View, scroll = false) => {
     setView(v);
@@ -113,7 +110,7 @@ export function PenguinWindow({
             {tab("isla", labels.island)}
           </div>
           <a
-            href={view === "isla" ? islandUrl : src.replace(/[?&]embed=1/, "")}
+            href={`/pel/${page}.html`}
             target="_blank"
             rel="noreferrer"
             className="eyebrow hidden py-4 text-gce-concrete transition hover:text-gce-accent sm:block"

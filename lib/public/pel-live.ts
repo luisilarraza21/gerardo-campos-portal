@@ -14,7 +14,6 @@
 import { z } from "zod";
 
 export const PEL_LIVE_ORIGIN = "https://penguin-endless-love.vercel.app";
-export const PEL_ISLAND_URL = `${PEL_LIVE_ORIGIN}/mundo.html`;
 export const PEL_EDITION_SIZE = 40;
 
 const obraSchema = z.object({

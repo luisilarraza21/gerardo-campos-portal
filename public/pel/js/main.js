@@ -3,7 +3,6 @@ import { STRINGS, SUMMER } from './i18n.js';
 
 // Requests are delivered to the studio inbox through FormSubmit.
 // The first request triggers a one-time activation email to this address.
-// Antes: FormSubmit. Ahora un endpoint propio del portal (tabla pel_requests).
 const FORM_ENDPOINT = '/api/pel/request';
 
 // Each page declares its collection on <body data-collection="love|summer">.
@@ -219,16 +218,92 @@ function finishLabel(lang = state.lang) {
   return state.finish === 'custom' ? `${t('finish.custom', null, lang)} ${hsvHex()}` : t(`finish.${state.finish}`, null, lang);
 }
 
-function penguinPath(cx, h) {
-  const g = 110;
-  if (COLLECTION === 'summer') { // resting body: h is the LENGTH here
-    const w = h / 2, top = h * 0.62;
-    return `M${cx - w} ${g} C${cx - w} ${g - top * 0.35} ${cx - w * 0.1} ${g - top * 0.45} ${cx + w * 0.5} ${g - top * 0.85}` +
-      ` C${cx + w * 0.7} ${g - top} ${cx + w} ${g - top * 0.7} ${cx + w * 0.8} ${g} Z`;
-  }
-  const w = h * 0.2;
-  return `M${cx} ${g - h} C${cx + w * 1.1} ${g - h} ${cx + w * 1.5} ${g - h * 0.45} ${cx + w * 0.95} ${g}` +
-    ` L${cx - w * 0.95} ${g} C${cx - w * 1.5} ${g - h * 0.45} ${cx - w * 1.1} ${g - h} ${cx} ${g - h} Z`;
+// ---------- size reference scenes ----------
+// Each size is shown next to an everyday object, drawn at true scale.
+// k = px per cm inside a 320×180 viewBox; G = the surface the piece stands on.
+// Profile silhouettes traced from the sculpture's own 3D models, in unit space:
+// origin at the base centre, y up is negative. Standing: 1 = height. Resting: 1 = length.
+const SILHOUETTE = {
+  stand: { d: 'M-0.115 -1.000 L-0.118 -0.997 L-0.116 -0.993 L-0.083 -0.976 L-0.064 -0.963 L-0.052 -0.951 L-0.039 -0.927 L-0.038 -0.904 L-0.044 -0.878 L-0.056 -0.849 L-0.112 -0.740 L-0.137 -0.674 L-0.146 -0.641 L-0.157 -0.592 L-0.167 -0.526 L-0.173 -0.465 L-0.174 -0.379 L-0.169 -0.325 L-0.160 -0.275 L-0.140 -0.208 L-0.127 -0.171 L-0.106 -0.136 L-0.085 -0.108 L-0.056 -0.078 L-0.048 -0.066 L-0.048 -0.061 L-0.052 -0.053 L-0.067 -0.042 L-0.094 -0.033 L-0.170 -0.020 L-0.180 -0.013 L-0.180 -0.004 L-0.171 -0.001 L-0.142 0.000 L0.022 -0.002 L0.025 -0.007 L0.033 -0.047 L0.037 -0.054 L0.042 -0.056 L0.061 -0.047 L0.076 -0.028 L0.093 -0.011 L0.105 -0.003 L0.121 0.000 L0.173 -0.001 L0.180 -0.005 L0.180 -0.012 L0.156 -0.024 L0.140 -0.036 L0.131 -0.047 L0.125 -0.059 L0.122 -0.077 L0.122 -0.104 L0.141 -0.192 L0.156 -0.284 L0.163 -0.357 L0.167 -0.431 L0.167 -0.507 L0.161 -0.600 L0.151 -0.656 L0.142 -0.697 L0.126 -0.747 L0.103 -0.802 L0.090 -0.838 L0.081 -0.874 L0.070 -0.940 L0.066 -0.953 L0.058 -0.965 L0.043 -0.979 L0.030 -0.985 L-0.000 -0.985 L-0.021 -0.981 L-0.035 -0.981 L-0.054 -0.985 L-0.090 -0.999Z', top: 1 },
+  rest:  { d: 'M-0.491 -0.565 L-0.500 -0.540 L-0.500 -0.516 L-0.492 -0.465 L-0.485 -0.350 L-0.475 -0.293 L-0.464 -0.260 L-0.427 -0.184 L-0.366 -0.093 L-0.353 -0.077 L-0.333 -0.057 L-0.330 -0.024 L-0.337 0.000 L0.375 0.000 L0.426 -0.005 L0.458 -0.003 L0.464 -0.008 L0.463 -0.015 L0.458 -0.020 L0.400 -0.049 L0.399 -0.053 L0.416 -0.081 L0.469 -0.181 L0.492 -0.214 L0.500 -0.232 L0.499 -0.239 L0.490 -0.246 L0.482 -0.245 L0.469 -0.237 L0.456 -0.225 L0.425 -0.186 L0.408 -0.169 L0.395 -0.158 L0.372 -0.151 L0.349 -0.152 L0.322 -0.164 L0.231 -0.237 L0.204 -0.255 L0.168 -0.273 L0.110 -0.293 L-0.007 -0.325 L-0.075 -0.347 L-0.155 -0.367 L-0.276 -0.414 L-0.302 -0.427 L-0.323 -0.444 L-0.362 -0.499 L-0.380 -0.537 L-0.381 -0.556 L-0.379 -0.565 L-0.367 -0.594 L-0.347 -0.619 L-0.322 -0.646 L-0.323 -0.650 L-0.334 -0.649 L-0.351 -0.642 L-0.367 -0.631 L-0.392 -0.608 L-0.406 -0.601 L-0.447 -0.592 L-0.472 -0.584Z', top: 0.650 },
+};
+const SIL = SILHOUETTE[COLLECTION === 'summer' ? 'rest' : 'stand'];
+const penguinShape = (cx, h, g) => `<path class="scale-penguin" transform="translate(${cx} ${g}) scale(${h})" d="${SIL.d}"/>`;
+const penguinTop = (h) => h * SIL.top;
+
+const SCENES = {
+  // 14 cm: on a dining table, next to a 26 cm vase with stems
+  14: { k: 120 / 46, g: 138, px: 205, draw: (k, g) => {
+    const vx = 118, vh = 26 * k, vw = 11 * k;
+    const stems = [[-9, 44], [2, 46], [11, 40]].map(([dx, hh]) =>
+      `<path class="sc-line" d="M${vx} ${g - vh + 4} Q${vx + dx * k * 0.4} ${g - (vh + hh * k) / 2} ${vx + dx * k} ${g - hh * k}"/>` +
+      `<circle class="sc-obj" cx="${vx + dx * k}" cy="${g - hh * k}" r="${2.6 * k}"/>`).join('');
+    return `<rect class="sc-obj" x="24" y="${g}" width="272" height="${3 * k}" rx="1.5"/>` +
+      `<rect class="sc-obj" x="44" y="${g}" width="${4 * k}" height="60"/><rect class="sc-obj" x="${276 - 4 * k}" y="${g}" width="${4 * k}" height="60"/>` +
+      stems +
+      `<path class="sc-obj" d="M${vx - vw * 0.28} ${g - vh} L${vx + vw * 0.28} ${g - vh} C${vx + vw * 0.3} ${g - vh * 0.7} ${vx + vw * 0.62} ${g - vh * 0.55} ${vx + vw * 0.5} ${g}` +
+      ` L${vx - vw * 0.5} ${g} C${vx - vw * 0.62} ${g - vh * 0.55} ${vx - vw * 0.3} ${g - vh * 0.7} ${vx - vw * 0.28} ${g - vh} Z"/>`;
+  } },
+  // 24 cm: on a nightstand, next to a 50 cm lamp
+  24: { k: 120 / 54, g: 128, px: 196, draw: (k, g) => {
+    const lx = 124, x0 = 160 - 30 * k, w = 60 * k;
+    return `<rect class="sc-obj" x="${x0}" y="${g}" width="${w}" height="80" rx="2"/>` +
+      `<line class="sc-cut" x1="${x0 + 6}" y1="${g + 18 * k}" x2="${x0 + w - 6}" y2="${g + 18 * k}"/>` +
+      `<circle class="sc-cut-dot" cx="160" cy="${g + 9 * k}" r="1.8"/>` +
+      `<rect class="sc-obj" x="${lx - 7 * k}" y="${g - 2 * k}" width="${14 * k}" height="${2 * k}" rx="1"/>` +
+      `<rect class="sc-obj" x="${lx - 0.7 * k}" y="${g - 30 * k}" width="${1.4 * k}" height="${28 * k}"/>` +
+      `<path class="sc-obj" d="M${lx - 9 * k} ${g - 50 * k} L${lx + 9 * k} ${g - 50 * k} L${lx + 15 * k} ${g - 30 * k} L${lx - 15 * k} ${g - 30 * k} Z"/>`;
+  } },
+  // 48 cm: on the floor, next to an 85 cm armchair
+  48: { k: 128 / 88, g: 164, px: 238, draw: (k, g) => {
+    const x0 = 46, w = 82 * k;
+    return `<path class="sc-obj" d="M${x0 + 8 * k} ${g - 85 * k} Q${x0 + w / 2} ${g - 90 * k} ${x0 + w - 8 * k} ${g - 85 * k} L${x0 + w - 8 * k} ${g - 45 * k} L${x0 + 8 * k} ${g - 45 * k} Z"/>` +
+      `<rect class="sc-obj" x="${x0 + 6 * k}" y="${g - 46 * k}" width="${w - 12 * k}" height="${16 * k}" rx="${3 * k}"/>` +
+      `<rect class="sc-obj" x="${x0}" y="${g - 62 * k}" width="${12 * k}" height="${34 * k}" rx="${4 * k}"/>` +
+      `<rect class="sc-obj" x="${x0 + w - 12 * k}" y="${g - 62 * k}" width="${12 * k}" height="${34 * k}" rx="${4 * k}"/>` +
+      `<rect class="sc-obj" x="${x0 + 3 * k}" y="${g - 30 * k}" width="${3 * k}" height="${30 * k}"/>` +
+      `<rect class="sc-obj" x="${x0 + w - 6 * k}" y="${g - 30 * k}" width="${3 * k}" height="${30 * k}"/>`;
+  } },
+  // 60 cm: in the entrance, next to an 80 cm console with books and a bowl
+  60: { k: 128 / 96, g: 164, px: 244, draw: (k, g) => {
+    const x0 = 34, w = 100 * k, top = g - 80 * k;
+    return `<rect class="sc-obj" x="${x0}" y="${top}" width="${w}" height="${4 * k}" rx="1"/>` +
+      `<rect class="sc-obj" x="${x0 + 4 * k}" y="${top}" width="${2.5 * k}" height="${80 * k}"/>` +
+      `<rect class="sc-obj" x="${x0 + w - 6.5 * k}" y="${top}" width="${2.5 * k}" height="${80 * k}"/>` +
+      `<rect class="sc-obj" x="${x0 + 4 * k}" y="${g - 22 * k}" width="${w - 8 * k}" height="${2 * k}"/>` +
+      `<rect class="sc-obj" x="${x0 + 14 * k}" y="${top - 4 * k}" width="${26 * k}" height="${4 * k}" rx="0.6"/>` +
+      `<rect class="sc-obj" x="${x0 + 16 * k}" y="${top - 7.5 * k}" width="${22 * k}" height="${3.5 * k}" rx="0.6"/>` +
+      `<path class="sc-obj" d="M${x0 + 58 * k} ${top - 9 * k} L${x0 + 86 * k} ${top - 9 * k} Q${x0 + 80 * k} ${top} ${x0 + 72 * k} ${top} Q${x0 + 64 * k} ${top} ${x0 + 58 * k} ${top - 9 * k} Z"/>`;
+  } },
+  // 90 cm: on the floor, next to a 1.75 m person
+  90: { k: 128 / 178, g: 164, px: 214, person: true, draw: (k, g) => {
+    // original silhouette: 96 units = 175 cm, feet at y=110, centred at x=70
+    const s = (175 * k) / 96;
+    return `<g class="sc-obj" transform="translate(${96 - 70 * s} ${g - 110 * s}) scale(${s})">` +
+      `<circle cx="70" cy="22" r="8"/><path d="M58 34 h24 l5 40 h-7 l-2 36 h-7 l-1-30 h-2 l-1 30 h-7 l-2-36 h-7 z"/></g>` +
+      `<text class="scale-label" x="96" y="${g - 175 * k - 6}" text-anchor="middle">${t('scale.person')}</text>`;
+  } },
+};
+
+let shownScene = null;
+function renderScale() {
+  const sc = SCENES[state.size];
+  const { k, g, px } = sc;
+  const h = state.size * k;
+  const svg = $('#scaleSvg');
+  const paint = () => {
+    svg.innerHTML = `<line class="scale-ground" x1="0" y1="${g}" x2="320" y2="${g}"/>` + sc.draw(k, g) +
+      penguinShape(px, h, g) +
+      `<text class="scale-label scale-label-piece" x="${px}" y="${g - penguinTop(h) - 7}" text-anchor="middle">${state.size} cm</text>`;
+  };
+  $('#scaleCaption').textContent = t(`scale.${state.size}`);
+  const key = `${state.size}-${state.lang}`;
+  if (shownScene === key) return;
+  const first = shownScene === null;
+  shownScene = key;
+  if (first || matchMedia('(prefers-reduced-motion: reduce)').matches) { paint(); return; }
+  svg.classList.add('is-swapping');
+  setTimeout(() => { paint(); svg.classList.remove('is-swapping'); }, 180);
 }
 
 function renderConfig() {
@@ -253,12 +328,7 @@ function renderConfig() {
   $('#plinthLine').textContent = t(`forline.${state.for}`);
   $('#summaryText').textContent = summary();
 
-  const h = (state.size / 175) * 96; // person = 96 units = 175 cm
-  $('#scalePenguinPath').setAttribute('d', penguinPath(160, h));
-  const label = $('#scalePenguinLabel');
-  label.textContent = `${state.size} cm`;
-  label.setAttribute('y', String(Math.max(16, 110 - h * (COLLECTION === 'summer' ? 0.62 : 1) - 6)));
-  $('#scalePersonLabel').textContent = t('scale.person');
+  renderScale();
 
   syncViewerHeart();
   if (typeof syncHeartToggle === 'function') syncHeartToggle();

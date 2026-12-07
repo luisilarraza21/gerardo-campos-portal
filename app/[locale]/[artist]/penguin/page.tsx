@@ -3,8 +3,8 @@
  *
  * El estudio pone el marco (entrada, ventana, muestrario, cierre) con su
  * identidad (BRAND.md). Dentro de la ventana corre el sitio de Penguin con su
- * propia estética de sub-marca: Love y Summer desde la copia del portal
- * (public/pel, solicitudes a /admin/penguin) y la isla desde el sitio vivo.
+ * propia estética de sub-marca, desde la copia del portal (public/pel):
+ * solicitudes a /admin/penguin; obras leídas del sitio de Rafael.
  *
  * La versión anterior (manual de marca: logotipo, isotipo, ritual…) queda en el
  * historial de git, tag `v1-original`.
@@ -20,7 +20,6 @@ import { PenguinWindow } from "@/components/public/penguin-window";
 import {
   getLiveObras,
   PEL_EDITION_SIZE,
-  PEL_ISLAND_URL,
   type LiveObra,
 } from "@/lib/public/pel-live";
 
@@ -75,7 +74,6 @@ export default async function PenguinPage({
       <section className="mx-auto max-w-6xl px-4">
         <PenguinWindow
           locale={locale}
-          islandUrl={PEL_ISLAND_URL}
           labels={{
             love: "Endless Love",
             summer: "Endless Summer",
