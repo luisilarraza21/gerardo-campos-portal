@@ -573,5 +573,7 @@ Pedido de Gerardo: Endless Love y Endless Summer viven dentro de `/penguin` del 
 - `messages/{es,en}.json`: namespace `penguin`.
 - Revisado: `tsc --noEmit` y `eslint` sin errores; probado en navegador con datos de prueba locales (escritorio y móvil): pestañas, atajos, aviso del iframe a "La isla", muestrario con PEL-0001.
 - **Toca `lib/` y `next.config.ts`: necesita revisión de Luis antes de publicarse** (freno de backend).
+- **Cuarto parche (pedido de Rafael):** una obra entregada aparece en la isla aunque aún no esté bautizada. `js/registry.js` → `unbaptised(o)` (título de la obra como nombre, carácter Sereno, serial fijo, semilla estable); `js/world.js` oculta el botón "Certificado" y muestra `world.unbaptised` (`js/i18n-eco.js`) en su tarjeta. El bautizo y el certificado no cambian. En el muestrario de `/penguin`, "En la isla" aparece para toda obra; "Ver certificado" sigue solo para las bautizadas.
 - Probado también, con un bautizo de prueba local de PEL-0001: la isla lo muestra con su textura ("1 pingüino despierto"), la escena de tamaños funciona dentro de la ventana, sin errores de consola.
-- **Pendientes:** la isla muestra solo pingüinos bautizados (PEL-0001 aún no lo está, así que hoy sale vacía); el aviso de bautizo de `/pel/p.html` va a FormSubmit y el CSP de `/pel` lo bloquea (los chips apuntan al sitio de Rafael, no a esta copia); la rama `isla-fase-1` sigue sin fusionar en el repo de Rafael.
+- Probado sin bautizo: la isla muestra PEL-0001 con su textura ("1 pingüino despierto").
+- **Pendientes:** el aviso de bautizo de `/pel/p.html` va a FormSubmit y el CSP de `/pel` lo bloquea (los chips apuntan al sitio de Rafael, no a esta copia); la rama `isla-fase-1` sigue sin fusionar en el repo de Rafael.

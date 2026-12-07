@@ -503,12 +503,12 @@ function select(b) {
   if (!b) return;
   const p = b.p;
   $('#pcName').textContent = p.name;
-  $('#pcP').textContent = `${t(`p.${p.personality}`)}${p.trait ? ` · ${t(`p.${p.trait}`)}` : ''}. ${t(`p.${p.personality}.d`)}`;
+  $('#pcP').textContent = p.unbaptised ? t('world.unbaptised') : `${t(`p.${p.personality}`)}${p.trait ? ` · ${t(`p.${p.trait}`)}` : ''}. ${t(`p.${p.personality}.d`)}`;
   const coll = p.piece?.collection === 'summer' ? 'Penguin Endless Summer' : 'Penguin Endless Love';
   const partner = p.partner && colony.bySerial.get(p.partner);
   $('#pcMeta').textContent = [p.serial, coll, partner ? t('world.partner', { name: partner.name }) : null].filter(Boolean).join(' · ');
   $('#pcCert').href = `p.html#${p.serial}`;
-  $('#pcCert').hidden = !!p.rehearsal;
+  $('#pcCert').hidden = !!p.rehearsal || !!p.unbaptised;
   $('#followBtn').textContent = t(follow === b ? 'world.following' : 'world.follow');
 }
 $('#pcClose').addEventListener('click', () => { select(null); });

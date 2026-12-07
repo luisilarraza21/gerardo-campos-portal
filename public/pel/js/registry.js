@@ -74,12 +74,21 @@ function fromObra(obra, p) {
   return { ...p, collection: obra.collection, color_key: 'obra', color_hex: '#FFFFFF', surface: obra.surface || 'gloss', texture: obra.texture,
     obra_id: obra.id, obra_title: obra.title, size_cm: obra.size_cm, year: obra.year, technique: obra.technique };
 }
+// GCE (portal): una obra entregada vive en la isla desde el primer día, aunque su
+// custodio aún no la haya bautizado. Mientras tanto lleva el título de la obra,
+// carácter Sereno y sin enlace al certificado (abrirlo permitiría bautizarla).
+function unbaptised(o) {
+  const serial = o.serial_fixed || serialFor(o.collection, 1);
+  const seed = [...o.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return { serial, arrival: parseInt(serial.split('-')[1], 10) || 1, name: o.title.replace(/^PE[LS]\s+/, ''),
+    personality: 'calm', trait: null, seed, partner: null, awakened_at: o.created_at || null, unbaptised: true };
+}
 async function publishedPenguins() {
   try {
     const res = await fetch('obras/index.json', { cache: 'no-store' });
     if (!res.ok) return [];
     const obras = await Promise.all((await res.json()).map(publishedObra));
-    return obras.filter((o) => o && o.penguin).map((o) => fromObra(o, o.penguin));
+    return obras.filter(Boolean).map((o) => fromObra(o, o.penguin || unbaptised(o)));
   } catch { return []; }
 }
 // Tell the studio about a baptism, so it can be published for everyone (best effort).

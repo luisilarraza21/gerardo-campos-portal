@@ -171,25 +171,23 @@ function ObraCard({ obra, t, surface }: { obra: LiveObra; t: T; surface: string 
         {obra.technique && <p className="text-sm text-gce-concrete">{obra.technique}</p>}
         <div className="mt-auto flex flex-wrap gap-2.5 pt-2">
           {obra.certificateUrl ? (
-            <>
-              <a
-                href={obra.certificateUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-gce-accent px-4 py-2.5 text-sm font-bold text-gce-structure transition hover:bg-gce-canvas gce-badge"
-              >
-                {t("live.certificate")}
-              </a>
-              <a
-                href="#isla"
-                className="border border-gce-concrete/35 px-4 py-2.5 text-sm text-gce-canvas transition hover:border-gce-accent"
-              >
-                {t("live.inIsland")}
-              </a>
-            </>
+            <a
+              href={obra.certificateUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-gce-accent px-4 py-2.5 text-sm font-bold text-gce-structure transition hover:bg-gce-canvas gce-badge"
+            >
+              {t("live.certificate")}
+            </a>
           ) : (
-            <p className="text-sm text-gce-concrete">{t("live.awaitingBaptism")}</p>
+            <p className="w-full text-sm text-gce-concrete">{t("live.awaitingBaptism")}</p>
           )}
+          <a
+            href="#isla"
+            className="border border-gce-concrete/35 px-4 py-2.5 text-sm text-gce-canvas transition hover:border-gce-accent"
+          >
+            {t("live.inIsland")}
+          </a>
         </div>
       </div>
     </li>

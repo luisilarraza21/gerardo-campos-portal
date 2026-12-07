@@ -209,7 +209,7 @@
       "awakening": "Delivered",
       "certificate": "View certificate",
       "inIsland": "On the island",
-      "awaitingBaptism": "Its custodian has not named it yet. Once they do, it appears on the island.",
+      "awaitingBaptism": "Already living on the island. Its custodian has not named it yet; once they do, it gets its certificate.",
       "pending": "Yet to awaken",
       "available": "Available"
     },
