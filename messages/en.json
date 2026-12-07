@@ -173,18 +173,6 @@
     "catalog": "Catalog (PDF)"
   },
   "penguin": {
-    "eyebrow": "Work · Sculptural collection · Penguin",
-    "titleA": "Penguin.",
-    "titleB": "Made to last.",
-    "lead": "Two collections, one form. Choose yours, configure it and request it without leaving the studio.",
-    "sheet": {
-      "ref": "Ref.",
-      "edition": "Edition",
-      "editionValue": "{n} pieces per collection",
-      "sizes": "Sizes",
-      "status": "Status",
-      "statusValue": "Requests open"
-    },
     "window": {
       "island": "The island",
       "collections": "Collection",

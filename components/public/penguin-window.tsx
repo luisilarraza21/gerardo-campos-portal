@@ -43,6 +43,24 @@ export function PenguinWindow({
   const [view, setView] = useState<View>("love");
   const frame = useRef<HTMLIFrameElement>(null);
   const root = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  // Alto de la doble cabecera (la del estudio + esta barra): la barra se pega
+  // debajo de la del estudio y la página de Penguin llena el resto de la pantalla.
+  const [top, setTop] = useState(0);
+  const [barH, setBarH] = useState(0);
+
+  useEffect(() => {
+    const studio = document.querySelector<HTMLElement>("header.sticky");
+    const measure = () => {
+      setTop(studio?.offsetHeight ?? 0);
+      setBarH(bar.current?.offsetHeight ?? 0);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (studio) ro.observe(studio);
+    if (bar.current) ro.observe(bar.current);
+    return () => ro.disconnect();
+  }, []);
 
   const page = view === "isla" ? "mundo" : view === "summer" ? "summer" : "index";
   const src = `/pel/${page}.html?embed=1&lang=${locale === "en" ? "en" : "es"}`;
@@ -97,12 +115,12 @@ export function PenguinWindow({
   );
 
   return (
-    <div
-      ref={root}
-      id="ventana"
-      className="scroll-mt-20 overflow-hidden border border-gce-concrete/35 gce-badge"
-    >
-      <div className="border-b border-gce-concrete/35 bg-[#162029] px-4 sm:px-7">
+    <div ref={root} id="ventana" style={{ scrollMarginTop: top }}>
+      <div
+        ref={bar}
+        style={{ top }}
+        className="sticky z-10 border-b border-gce-concrete/35 bg-[#162029] px-4 sm:px-8"
+      >
         <div className="flex flex-wrap items-end justify-between gap-x-8">
           <div role="group" aria-label={labels.collections} className="flex gap-5 overflow-x-auto overflow-y-hidden [scrollbar-width:none] sm:gap-7">
             {tab("love", labels.love)}
@@ -142,7 +160,8 @@ export function PenguinWindow({
         src={src}
         title={view === "isla" ? labels.islandTitle : labels.frameTitle}
         allow="accelerometer; gyroscope; fullscreen"
-        className="block h-[min(86svh,920px)] min-h-[560px] w-full bg-[#121b24]"
+        style={{ height: `calc(100svh - ${top + barH}px)` }}
+        className="block min-h-[480px] w-full bg-[#121b24]"
       />
     </div>
   );
