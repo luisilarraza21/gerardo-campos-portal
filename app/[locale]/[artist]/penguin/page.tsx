@@ -25,6 +25,13 @@ import {
 
 const pad = (n: number, w = 2) => String(n).padStart(w, "0");
 
+// Fotos en mejor resolución para el muestrario. La que trae cada obra del
+// sitio de Rafael es una miniatura (180×240) y se ve pixelada en la tarjeta.
+// Clave: id de la obra; archivo en public/brand/penguin-obras/.
+const OBRA_PHOTOS: Record<string, string> = {
+  "3t0l1g1k1n0n3v": "/brand/penguin-obras/3t0l1g1k1n0n3v.jpg", // PEL-0001, 450×600
+};
+
 export default async function PenguinPage({
   params,
 }: {
@@ -137,9 +144,16 @@ function ObraCard({ obra, t, surface }: { obra: LiveObra; t: T; surface: string 
   const meta = [obra.sizeCm ? `${obra.sizeCm} cm` : null, surface, obra.year].filter(Boolean).join(" · ");
   return (
     <li className="flex flex-col overflow-hidden border border-gce-concrete/35 bg-[#162029] gce-badge">
-      {obra.photo && (
+      {(OBRA_PHOTOS[obra.id] ?? obra.photo) && (
         <div className="relative h-[300px] w-full">
-          <Image src={obra.photo} alt={obra.title} fill unoptimized sizes="320px" className="object-cover" />
+          <Image
+            src={OBRA_PHOTOS[obra.id] ?? obra.photo ?? ""}
+            alt={obra.title}
+            fill
+            unoptimized
+            sizes="320px"
+            className="object-cover"
+          />
         </div>
       )}
       <div className="flex flex-1 flex-col gap-2.5 p-5">
