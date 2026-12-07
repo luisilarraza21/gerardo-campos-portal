@@ -460,3 +460,10 @@ section { padding-block: clamp(80px, 12vw, 160px); padding-inline: var(--gutter)
   .promise > .sketch { width: 110%; right: -30%; opacity: .06; }
   .awaken > .sketch { width: 100%; height: 60%; left: 0; top: 0; }
 }
+
+/* ---------- GCE · modo ventana (?embed=1, dentro de /penguin del portal) ---------- */
+.pel-embed .site-header, .pel-embed .site-footer, .pel-embed .artist, .pel-embed .skip { display: none !important; }
+.pel-embed .hero { padding-top: 40px; min-height: max(560px, min(100svh, 920px)); }
+.pel-embed .viewer { top: 24px; }
+@media (max-width: 900px) { .pel-embed .viewer-stage { top: 8px; } }
+@media (max-width: 720px) { .pel-embed .hero { padding-top: 28px; min-height: max(560px, 100svh); } }

@@ -62,6 +62,9 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.in https://placehold.co http://127.0.0.1:54321 http://localhost:54321",
       "font-src 'self' data:",
       "connect-src 'self' https://*.supabase.co https://*.supabase.in wss://*.supabase.co http://127.0.0.1:54321 ws://127.0.0.1:54321",
+      // /penguin muestra el sitio de Penguin en una ventana: la copia del
+      // portal (/pel) y la isla viva del sitio de Rafael.
+      "frame-src 'self' https://penguin-endless-love.vercel.app",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -77,7 +80,8 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob:",
       "connect-src 'self' blob: data: https://*.supabase.co",
       "worker-src 'self' blob:",
-      "frame-ancestors 'none'",
+      // Solo el propio portal puede enmarcarlo (ventana de /penguin).
+      "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
     ].join("; ");
@@ -111,7 +115,9 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "Content-Security-Policy", value: pelCsp },
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
-          ...securityHeaders,
+          ...securityHeaders.map((h) =>
+            h.key === "X-Frame-Options" ? { ...h, value: "SAMEORIGIN" } : h,
+          ),
         ],
       },
       {

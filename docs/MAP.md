@@ -559,3 +559,17 @@ Tipado fuerte de mensajes next-intl: `t("home.discoverWork")` con autocompletado
 - `trabajos/page.tsx` (datos de producción al 03/12: 26 colaboraciones 2020–2025, 10 sin logo): el grupo de colaboraciones pasa a `CollabTimeline`; destacadas, prensa y premios siguen con la grilla anterior.
 - Se quitan dos cursivas (hero de `/historia` y de `/trabajos`): BRAND.md no las admite.
 - Revisado: `tsc --noEmit` y `eslint` sin errores. **No probado:** vista en navegador.
+
+### 2026-12-07 — Penguin dentro del portal: la ventana (rama `diseno/penguin-ventana`)
+
+Pedido de Gerardo: Endless Love y Endless Summer viven dentro de `/penguin` del estudio, con la isla visible y un muestrario de piezas vendidas. Propuesta aprobada por Rafael Prato.
+
+- `app/[locale]/[artist]/penguin/page.tsx` (REESCRITA): entrada del estudio (Anton + ficha), **ventana** con el sitio de Penguin, **"02 · Colección viva"** (muestrario) y cierre "Consultar". Reemplaza la página de manual de marca (logotipo, isotipo, ritual…), que queda en git (tag `v1-original`).
+- `components/public/penguin-window.tsx` (NUEVO, cliente): marco del estudio con pestañas Endless Love / Endless Summer / La isla, atajos a las secciones (desplazan solo el interior) y "Pantalla completa". Love y Summer cargan `/pel/*.html?embed=1&lang=…` (copia del portal: las solicitudes siguen llegando a `/admin/penguin`); La isla carga `penguin-endless-love.vercel.app/mundo.html` (sitio vivo de Rafael, donde están los pingüinos bautizados). Escucha `#love`, `#summer`, `#isla` en la dirección y los avisos `postMessage({pel})` del iframe (solo mismo origen).
+- `lib/public/pel-live.ts` (NUEVO, servidor): lee `obras/index.json` y `obras/<id>.json` del sitio vivo (Zod, revalida cada 5 min, `[]` si falla). El enlace al certificado (`p.html?o=<id>`) **solo** se muestra cuando la obra ya está bautizada: antes, ese enlace permitiría a cualquiera bautizarla.
+- `public/pel/index.html`, `summer.html`: **tercer parche** sobre el código de Rafael — script en el `<head>` que, con `?embed=1` y solo dentro de un iframe, pone la clase `pel-embed`, toma el idioma de `?lang=` y convierte los enlaces a `mundo.html` / `summer.html` / `index.html` en avisos al portal. `public/pel/css/site.css`: reglas `.pel-embed` al final (oculta cabecera, pie, "El artista"; ajusta hero y visor). Reaplicar si se re-copia el sitio de Rafael.
+- `next.config.ts`: CSP global gana `frame-src 'self' https://penguin-endless-love.vercel.app`; `/pel/*` pasa a `frame-ancestors 'self'` y `X-Frame-Options: SAMEORIGIN` (antes `'none'`/`DENY`).
+- `messages/{es,en}.json`: namespace `penguin`.
+- Revisado: `tsc --noEmit` y `eslint` sin errores; probado en navegador con datos de prueba locales (escritorio y móvil): pestañas, atajos, aviso del iframe a "La isla", muestrario con PEL-0001.
+- **Toca `lib/` y `next.config.ts`: necesita revisión de Luis antes de publicarse** (freno de backend).
+- **Pendientes:** la copia `public/pel` es anterior al sitio de Rafael (28/11: siluetas de tamaños, limpieza de lanzamiento); la isla muestra solo pingüinos bautizados (PEL-0001 aún no lo está, así que hoy sale vacía); fila de `/penguin` sin entrada propia en la tabla de rutas.
