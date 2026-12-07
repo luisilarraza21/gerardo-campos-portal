@@ -171,5 +171,58 @@
     "agenda": "Agenda",
     "contact": "Contact",
     "catalog": "Catalog (PDF)"
+  },
+  "penguin": {
+    "eyebrow": "Work · Sculptural collection · Penguin",
+    "titleA": "Penguin.",
+    "titleB": "Made to last.",
+    "lead": "Two collections, one form. Choose yours, configure it and request it without leaving the studio.",
+    "sheet": {
+      "ref": "Ref.",
+      "edition": "Edition",
+      "editionValue": "{n} pieces per collection",
+      "sizes": "Sizes",
+      "status": "Status",
+      "statusValue": "Requests open"
+    },
+    "window": {
+      "island": "The island",
+      "collections": "Collection",
+      "sections": "Penguin sections",
+      "fullscreen": "Full screen",
+      "frameTitle": "Penguin Endless Love site",
+      "islandTitle": "The penguins' island, live",
+      "links": {
+        "promise": "The promise",
+        "collection": "Collection",
+        "awaken": "Awakening",
+        "process": "How it's made",
+        "faq": "FAQ"
+      }
+    },
+    "live": {
+      "eyebrow": "Showcase · Pieces with a custodian",
+      "titleA": "Living",
+      "titleB": "collection.",
+      "lead": "Every delivered piece comes alive with its chip and appears here with its certificate. The rest are waiting for their custodian.",
+      "active": "Active",
+      "awakening": "Delivered",
+      "certificate": "View certificate",
+      "inIsland": "On the island",
+      "awaitingBaptism": "Already living on the island. Its custodian has not named it yet; once they do, it gets its certificate.",
+      "pending": "Yet to awaken",
+      "available": "Available"
+    },
+    "surface": {
+      "satin": "Satin",
+      "gloss": "Gloss",
+      "matte": "Matte"
+    },
+    "closing": {
+      "eyebrow": "Certify your work · GCE",
+      "titleA": "Every work begins",
+      "titleB": "with a conversation.",
+      "cta": "Consult"
+    }
   }
 }

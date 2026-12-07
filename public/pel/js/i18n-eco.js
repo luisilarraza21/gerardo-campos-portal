@@ -84,6 +84,7 @@ export const ECO = {
     'world.loading': 'Llegando a la isla…',
     'world.certificate': 'Certificado',
     'world.partner': 'Su pareja: {name}',
+    'world.unbaptised': 'Ya llegó a la isla. Su custodio aún no le ha dado nombre ni carácter.',
     'world.close': 'Cerrar',
     'act.walk': 'Paseando por la isla',
     'act.explore': 'Explorando la orilla',
@@ -92,6 +93,14 @@ export const ECO = {
     'act.visit': 'Con {name}',
     'act.slide': 'Deslizándose sobre el hielo',
     'act.going': 'Caminando',
+    'act.huddle': 'Abrigándose con la colonia',
+    'act.file': 'En fila hacia el mar',
+    'act.shore': 'Dudando en la orilla',
+    'act.swim': 'Nadando alrededor de la isla',
+    'act.ashore': 'Recién salido del agua',
+    'act.arrive': 'Llegando a la isla',
+    'act.call': 'Llamando a la colonia',
+    'world.rehearsal': 'ensayo',
   },
   en: {
     'bap.kicker': 'Authentic heart',
@@ -177,6 +186,7 @@ export const ECO = {
     'world.loading': 'Arriving on the island…',
     'world.certificate': 'Certificate',
     'world.partner': 'Its partner: {name}',
+    'world.unbaptised': 'Already on the island. Its custodian has not given it a name or character yet.',
     'world.close': 'Close',
     'act.walk': 'Strolling around the island',
     'act.explore': 'Exploring the shore',
@@ -185,5 +195,31 @@ export const ECO = {
     'act.visit': 'With {name}',
     'act.slide': 'Sliding across the ice',
     'act.going': 'Walking',
+    'act.huddle': 'Huddling with the colony',
+    'act.file': 'In line to the sea',
+    'act.shore': 'Hesitating on the shore',
+    'act.swim': 'Swimming around the island',
+    'act.ashore': 'Just out of the water',
+    'act.arrive': 'Arriving on the island',
+    'act.call': 'Calling to the colony',
+    'world.rehearsal': 'rehearsal',
   },
 };
+
+// Intervened pieces (Modo estudio)
+Object.assign(ECO.es, {
+  'finish.obra': 'Obra intervenida',
+  'bap.obraKicker': 'Obra certificada por el estudio',
+  'bap.obraIntro': '«{title}» llega pintada por Gerardo Campos: su color ya es el de tu pieza. Elige su carácter y dale un nombre para que despierte en la isla.',
+  'cert.obra': 'Obra',
+  'cert.size': 'Tamaño', 'cert.technique': 'Técnica', 'cert.year': 'Año',
+  'world.none': 'La isla espera a su primer pingüino', 'world.one': '1 pingüino despierto',
+});
+Object.assign(ECO.en, {
+  'finish.obra': 'Hand-painted piece',
+  'bap.obraKicker': 'Piece certified by the studio',
+  'bap.obraIntro': '“{title}” arrives painted by Gerardo Campos: its colour is already your piece’s. Choose its character and give it a name so it wakes up on the island.',
+  'cert.obra': 'Piece',
+  'cert.size': 'Size', 'cert.technique': 'Technique', 'cert.year': 'Year',
+  'world.none': 'The island awaits its first penguin', 'world.one': '1 penguin awake',
+});

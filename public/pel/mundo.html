@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* GCE · modo ventana (?embed=1): el portal muestra esta página dentro de /penguin.
+   Oculta cabecera/pie propios y pide al portal cambiar de pestaña. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!q.has('embed') || window.parent === window) return;
+  document.documentElement.classList.add('pel-embed');
+  var l = q.get('lang');
+  if (l === 'es' || l === 'en') { try { localStorage.setItem('pel-lang', l); } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var to = /mundo\.html/.test(h) ? 'isla' : /^summer\.html/.test(h) ? 'summer' : /^index\.html/.test(h) ? 'love' : null;
+    if (!to) return;
+    e.preventDefault();
+    parent.postMessage({ pel: to }, location.origin);
+  }, true);
+})();
+</script>
 <title>La isla · Penguin Endless Love</title>
 <meta name="theme-color" content="#121b24">
 <link rel="icon" type="image/png" href="img/monogram.png">

@@ -54,6 +54,20 @@ const nextConfig: NextConfig = {
       { source: "/pel", destination: "/pel/index.html", permanent: false },
     ];
   },
+  async rewrites() {
+    // Las obras certificadas (PEL-0001…) se publican en el sitio de Rafael, que
+    // es el destino de los chips. La isla y el certificado de /pel las leen de
+    // ahí, por el mismo origen, para no tener dos copias de los datos.
+    // SOLO .json con nombre simple (ids de obra e index): la respuesta de un
+    // destino externo sale sin nuestros encabezados de seguridad, así que nunca
+    // debe poder traer HTML u otro tipo de archivo (revisión de Luis, PR #1).
+    return [
+      {
+        source: "/pel/obras/:file([a-z0-9]{1,40}\\.json)",
+        destination: "https://penguin-endless-love.vercel.app/obras/:file",
+      },
+    ];
+  },
   async headers() {
     const csp = [
       "default-src 'self'",
@@ -62,6 +76,8 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.in https://placehold.co http://127.0.0.1:54321 http://localhost:54321",
       "font-src 'self' data:",
       "connect-src 'self' https://*.supabase.co https://*.supabase.in wss://*.supabase.co http://127.0.0.1:54321 ws://127.0.0.1:54321",
+      // /penguin muestra el sitio de Penguin (/pel, mismo origen) en una ventana.
+      "frame-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -77,7 +93,8 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob:",
       "connect-src 'self' blob: data: https://*.supabase.co",
       "worker-src 'self' blob:",
-      "frame-ancestors 'none'",
+      // Solo el propio portal puede enmarcarlo (ventana de /penguin).
+      "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
     ].join("; ");
@@ -111,7 +128,9 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "Content-Security-Policy", value: pelCsp },
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
-          ...securityHeaders,
+          ...securityHeaders.map((h) =>
+            h.key === "X-Frame-Options" ? { ...h, value: "SAMEORIGIN" } : h,
+          ),
         ],
       },
       {

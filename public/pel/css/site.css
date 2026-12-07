@@ -220,12 +220,21 @@ section { padding-block: clamp(80px, 12vw, 160px); padding-inline: var(--gutter)
 .plinth-words { font-family: var(--display); font-style: italic; font-size: var(--step-2); color: var(--stone); line-height: 1.2; overflow-wrap: anywhere; }
 .plinth-words.is-example { color: var(--stone-deep); }
 .plinth-line { color: var(--mist); font-size: var(--step--1); }
-.scale { margin: 0; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; align-items: center; border-top: 1px solid var(--ice-line); padding-top: 16px; }
-.scale-svg { width: 160px; height: auto; overflow: visible; }
+.scale { margin: 4px 0 0; display: grid; gap: 10px; }
+.scale-svg {
+  width: 100%; max-width: 440px; height: auto; display: block;
+  background: linear-gradient(180deg, transparent 0%, var(--night-2) 100%); border-radius: 18px;
+  transition: opacity .18s ease;
+}
+.scale-svg.is-swapping { opacity: 0; }
 .scale-ground { stroke: var(--ice-line); stroke-width: 1; }
-.scale-person { fill: var(--ice-line); }
-.scale-penguin path { fill: var(--stone); transition: d .4s; }
+.scale-svg .sc-obj { fill: var(--ice-line); }
+.scale-svg .sc-line { fill: none; stroke: var(--ice-line); stroke-width: 1.4; stroke-linecap: round; }
+.scale-svg .sc-cut { stroke: var(--night-2); stroke-width: 1.2; }
+.scale-svg .sc-cut-dot { fill: var(--night-2); }
+.scale-penguin { fill: var(--stone); }
 .scale-label { fill: var(--mist); font: 500 11px var(--body); }
+.scale-label-piece { fill: var(--stone); }
 .scale figcaption { color: var(--mist); font-size: var(--step--1); }
 
 .choices { display: grid; gap: 36px; min-width: 0; }
@@ -310,7 +319,6 @@ section { padding-block: clamp(80px, 12vw, 160px); padding-inline: var(--gutter)
   }
   .plinth { order: 2; }
   .choices { order: 3; }
-  .scale { order: 4; }
 }
 
 /* ---------- awakening ---------- */
@@ -420,7 +428,7 @@ section { padding-block: clamp(80px, 12vw, 160px); padding-inline: var(--gutter)
 /* ---------- merch ---------- */
 .merch { max-width: 1280px; margin: 0 auto; }
 .merch-head { margin-bottom: clamp(40px, 6vw, 72px); }
-.merch-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.merch-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); max-width: 960px; }
 .merch-item { display: grid; gap: 10px; align-content: start; justify-items: start; }
 .merch-item h3 { font-size: var(--step-2); font-weight: 500; }
 .merch-item p { color: var(--mist); font-size: var(--step--1); line-height: 1.55; }
@@ -437,9 +445,7 @@ section { padding-block: clamp(80px, 12vw, 160px); padding-inline: var(--gutter)
 .mv-mark { position: absolute; width: 22%; filter: invert(1) brightness(.2); opacity: .9; }
 .mv-mark-tee { top: 40%; }
 .mv-mark-tote { top: 54%; width: 26%; }
-.mv-mark-cap { top: 39%; width: 18%; }
-.mv-heart { width: 46%; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .45)); }
-@media (max-width: 960px) { .merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .merch-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Gerardo's sketches, used faintly as on the packaging ---------- */
 .sketch {
@@ -460,3 +466,10 @@ section { padding-block: clamp(80px, 12vw, 160px); padding-inline: var(--gutter)
   .promise > .sketch { width: 110%; right: -30%; opacity: .06; }
   .awaken > .sketch { width: 100%; height: 60%; left: 0; top: 0; }
 }
+
+/* ---------- GCE · modo ventana (?embed=1, dentro de /penguin del portal) ---------- */
+.pel-embed .site-header, .pel-embed .site-footer, .pel-embed .artist, .pel-embed .skip { display: none !important; }
+.pel-embed .hero { padding-top: 40px; min-height: max(560px, min(100svh, 920px)); }
+.pel-embed .viewer { top: 24px; }
+@media (max-width: 900px) { .pel-embed .viewer-stage { top: 8px; } }
+@media (max-width: 720px) { .pel-embed .hero { padding-top: 28px; min-height: max(560px, 100svh); } }

@@ -12,25 +12,8 @@ export const MODE = CONFIG ? 'live' : 'demo';
 export const PERSONALITIES = ['tender', 'explorer', 'dreamer', 'curious', 'calm', 'playful'];
 
 // Sample colony (arrival order = list order).
-const DEMO = [
-  ['Luna', 'dreamer', 'curious', 'love', 'silver', '#F1F3F5', 2],
-  ['Sol', 'tender', null, 'love', 'gold', '#E2B867', 1],
-  ['Bruno', 'explorer', 'calm', 'love', 'onyx', '#050607', null],
-  ['Nieve', 'calm', null, 'summer', 'silver', '#F1F3F5', null],
-  ['Coco', 'playful', 'curious', 'summer', 'custom', '#E8769A', null],
-  ['Amelia', 'curious', null, 'love', 'emerald', '#0A6A44', null],
-  ['Kai', 'playful', null, 'love', 'custom', '#3FA7D6', null],
-  ['Olivia', 'tender', 'dreamer', 'love', 'silver', '#F1F3F5', 9],
-  ['Mateo', 'calm', null, 'love', 'onyx', '#050607', 8],
-  ['Pip', 'curious', 'playful', 'summer', 'gold', '#E2B867', null],
-  ['Aurora', 'dreamer', null, 'summer', 'custom', '#F2B544', null],
-  ['Tomás', 'explorer', null, 'love', 'silver', '#F1F3F5', null],
-  ['Vera', 'calm', 'tender', 'love', 'gold', '#E2B867', null],
-  ['Hugo', 'playful', null, 'love', 'onyx', '#050607', null],
-  ['Mía', 'tender', null, 'summer', 'ruby', '#8C0F26', null],
-  ['Bastian', 'explorer', 'curious', 'summer', 'emerald', '#0A6A44', null],
-  ['Isla', 'dreamer', null, 'love', 'custom', '#9B8CF2', null],
-].map(([name, personality, trait, collection, color_key, color_hex, partnerIdx], i) => {
+// The sample colony was removed for launch: the island starts empty and PEL-0001 is the first real piece.
+const DEMO = [].map(([name, personality, trait, collection, color_key, color_hex, partnerIdx], i) => {
   const arrival = i + 1;
   return {
     serial: serialFor(collection, arrival), arrival, name, personality, trait, collection, color_key, color_hex,
@@ -47,10 +30,77 @@ export function serialFor(collection, arrival) {
 
 // The island and the old pages read `piece`: keep that shape for every penguin.
 function withPiece(p) {
-  return { ...p, piece: { serial: p.serial, collection: p.collection, finish: p.color_key, color_hex: p.color_hex, surface: p.surface } };
+  return { ...p, piece: { serial: p.serial, collection: p.collection, finish: p.color_key, color_hex: p.color_hex, surface: p.surface, texture: p.texture || null, size_cm: p.size_cm } };
 }
 
-const LOCAL_KEY = 'pel-demo-baptisms';
+// ---------- intervened pieces (Modo estudio) ----------
+// The studio certifies a hand-painted piece: its data, its texture baked from photos,
+// and a link of its own for the chip. DEMO: kept in this browser only.
+const OBRAS_KEY = 'pel-obras-v1'; // new key at launch: test pieces saved under the old one are ignored
+const obrasMem = [];
+export function listObras() { try { return JSON.parse(localStorage.getItem(OBRAS_KEY)) || obrasMem; } catch { return obrasMem; } }
+function saveObras(list) {
+  obrasMem.splice(0, obrasMem.length, ...list);
+  localStorage.setItem(OBRAS_KEY, JSON.stringify(list)); // throws when the browser's storage is full: the caller reports it
+}
+export function getObra(id) { return listObras().find((o) => o.id === id) || null; }
+/** Certify a piece. Returns the record with its id; the chip link is obraLink(id). */
+export function saveObra(data) {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 14);
+  const obra = { id, created_at: new Date().toISOString(), serial: null, ...data };
+  saveObras([...listObras(), obra]);
+  return obra;
+}
+export function deleteObra(id) { saveObras(listObras().filter((o) => o.id !== id)); }
+// The link written on the chip. It must outlive any change of domain: this address stays
+// alive and will redirect to the final domain once it exists.
+export const PUBLIC_BASE = 'https://penguin-endless-love.vercel.app/';
+export function obraLink(id) { return `${PUBLIC_BASE}p.html?o=${id}`; }
+export function obraLocalLink(id) { return new URL(`p.html?o=${id}`, location.href).href; }
+
+// Published pieces: until the backend exists, a certified piece reaches every phone as a
+// static file of the site, obras/<id>.json (the record the studio tool exports), listed in
+// obras/index.json. Once its custodian baptises it, the studio adds `penguin` to that file.
+async function publishedObra(id) {
+  if (!/^[a-z0-9]{6,24}$/.test(id)) return null;
+  try {
+    const res = await fetch(`obras/${id}.json`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    return { ...(await res.json()), published: true };
+  } catch { return null; }
+}
+async function findObra(id) { return (await publishedObra(id)) || getObra(id); }
+function fromObra(obra, p) {
+  return { ...p, collection: obra.collection, color_key: 'obra', color_hex: '#FFFFFF', surface: obra.surface || 'gloss', texture: obra.texture,
+    obra_id: obra.id, obra_title: obra.title, size_cm: obra.size_cm, year: obra.year, technique: obra.technique };
+}
+// GCE (portal): una obra entregada vive en la isla desde el primer día, aunque su
+// custodio aún no la haya bautizado. Mientras tanto lleva el título de la obra,
+// carácter Sereno y sin enlace al certificado (abrirlo permitiría bautizarla).
+function unbaptised(o) {
+  const serial = o.serial_fixed || serialFor(o.collection, 1);
+  const seed = [...o.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return { serial, arrival: parseInt(serial.split('-')[1], 10) || 1, name: o.title.replace(/^PE[LS]\s+/, ''),
+    personality: 'calm', trait: null, seed, partner: null, awakened_at: o.created_at || null, unbaptised: true };
+}
+async function publishedPenguins() {
+  try {
+    const res = await fetch('obras/index.json', { cache: 'no-store' });
+    if (!res.ok) return [];
+    const obras = await Promise.all((await res.json()).map(publishedObra));
+    return obras.filter(Boolean).map((o) => fromObra(o, o.penguin || unbaptised(o)));
+  } catch { return []; }
+}
+// Tell the studio about a baptism, so it can be published for everyone (best effort).
+function notifyStudio(p, email) {
+  fetch('https://formsubmit.co/ajax/gerardocampos.estudio@gmail.com', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ _subject: `Bautizo ${p.serial}: ${p.name}`, _template: 'table', obra: p.obra_title, obra_id: p.obra_id, serial: p.serial,
+      nombre: p.name, caracter: p.personality, rasgo: p.trait || '', correo: email, despertar: p.awakened_at, semilla: p.seed }),
+  }).catch(() => {});
+}
+
+const LOCAL_KEY = 'pel-baptisms-v1'; // new key at launch: test baptisms saved under the old one are ignored
 const memory = []; // fallback when storage is blocked
 function local() { try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || memory; } catch { return memory; } }
 function saveLocal(list) { memory.splice(0, memory.length, ...list); try { localStorage.setItem(LOCAL_KEY, JSON.stringify(list)); } catch { /* storage unavailable */ } }
@@ -74,6 +124,15 @@ export async function verifyTap() {
   }
   // DEMO: the link carries what the chip would: #nuevo (unbaptised heart), a serial, #copiado, #falso
   await new Promise((r) => setTimeout(r, 1500));
+  const obraId = new URLSearchParams(location.search).get('o');
+  if (obraId) { // an intervened piece's own link
+    const obra = await findObra(obraId);
+    if (!obra) return { status: 'unverified' };
+    if (obra.penguin) return { status: 'authentic', penguin: withPiece(fromObra(obra, obra.penguin)), counter: 1 }; // published baptism
+    const born = all().find((x) => x.obra_id === obra.id);
+    if (born) return { status: 'authentic', penguin: withPiece(born), counter: 1 };
+    return { status: 'new', ticket: `obra-${obra.id}`, counter: 1, obra };
+  }
   const tag = decodeURIComponent(location.hash.slice(1) || 'nuevo').toUpperCase();
   if (tag === 'COPIADO') return { status: 'replayed' };
   if (tag === 'FALSO') return { status: 'unverified' };
@@ -100,10 +159,18 @@ export async function claim(ticket, data) {
   const arrival = DEMO.length + mine.length + 1;
   const p = {
     serial: serialFor(data.collection, arrival), arrival, name: data.name, personality: data.personality,
-    trait: data.trait || null, collection: data.collection, color_key: data.colorKey, color_hex: data.colorHex.toUpperCase(),
+    trait: data.trait || null, collection: data.collection, color_key: data.colorKey, color_hex: (data.colorHex || '#FFFFFF').toUpperCase(),
     surface: data.surface, partner: null, seed: Math.floor(Math.random() * 2147483647),
     awakened_at: new Date().toISOString(), chip: ticket,
   };
+  if (data.obraId) {
+    const obra = await findObra(data.obraId);
+    if (!obra || obra.penguin || mine.some((x) => x.obra_id === obra.id)) throw new Error('obra-unavailable'); // a piece is baptised once
+    Object.assign(p, fromObra(obra, {}), { serial: obra.serial_fixed || serialFor(obra.collection, arrival) });
+    if (obra.serial_fixed) p.arrival = parseInt(obra.serial_fixed.split('-')[1], 10) || arrival;
+    if (getObra(obra.id)) saveObras(listObras().map((o) => (o.id === obra.id ? { ...o, serial: p.serial, name: p.name } : o)));
+    notifyStudio(p, data.email);
+  }
   saveLocal([...mine, p]);
   return withPiece({ ...p, mine: true });
 }
@@ -116,5 +183,8 @@ export async function listPenguins() {
     });
     return (await res.json()).map(withPiece);
   }
-  return all().map(withPiece);
+  const pub = await publishedPenguins();
+  const seen = new Set(pub.map((p) => p.obra_id));
+  const mineIds = new Set(local().map((p) => p.obra_id).filter(Boolean));
+  return [...pub.map((p) => (mineIds.has(p.obra_id) ? { ...p, mine: true } : p)), ...all().filter((p) => !p.obra_id || !seen.has(p.obra_id))].map(withPiece);
 }

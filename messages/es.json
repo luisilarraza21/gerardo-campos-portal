@@ -171,5 +171,58 @@
     "agenda": "Agenda",
     "contact": "Contacto",
     "catalog": "Catálogo (PDF)"
+  },
+  "penguin": {
+    "eyebrow": "Obra · Colección escultórica · Penguin",
+    "titleA": "Penguin.",
+    "titleB": "Hecho para permanecer.",
+    "lead": "Dos colecciones, una sola forma. Elija la suya, configúrela y solicítela sin salir del estudio.",
+    "sheet": {
+      "ref": "Ref.",
+      "edition": "Edición",
+      "editionValue": "{n} piezas por colección",
+      "sizes": "Tamaños",
+      "status": "Estado",
+      "statusValue": "Solicitudes abiertas"
+    },
+    "window": {
+      "island": "La isla",
+      "collections": "Colección",
+      "sections": "Secciones de Penguin",
+      "fullscreen": "Pantalla completa",
+      "frameTitle": "Sitio de Penguin Endless Love",
+      "islandTitle": "La isla de los pingüinos, en vivo",
+      "links": {
+        "promise": "La promesa",
+        "collection": "Colección",
+        "awaken": "Despertar",
+        "process": "Cómo se hace",
+        "faq": "Preguntas"
+      }
+    },
+    "live": {
+      "eyebrow": "Muestrario · Piezas con custodio",
+      "titleA": "Colección",
+      "titleB": "viva.",
+      "lead": "Cada pieza entregada se activa con su chip y aparece aquí con su certificado. Las que faltan esperan a su custodio.",
+      "active": "Activa",
+      "awakening": "Entregada",
+      "certificate": "Ver certificado",
+      "inIsland": "En la isla",
+      "awaitingBaptism": "Ya vive en la isla. Su custodio aún no la bautiza; al hacerlo, recibe su certificado.",
+      "pending": "Por despertar",
+      "available": "Disponible"
+    },
+    "surface": {
+      "satin": "Satinado",
+      "gloss": "Brillante",
+      "matte": "Mate"
+    },
+    "closing": {
+      "eyebrow": "Certifique su obra · GCE",
+      "titleA": "Toda obra empieza",
+      "titleB": "con una conversación.",
+      "cta": "Consultar"
+    }
   }
 }
