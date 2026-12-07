@@ -584,7 +584,7 @@ Pedido de Gerardo: Endless Love y Endless Summer viven dentro de `/penguin` del 
 - **`lib/public/instagram.ts` (NUEVO, server-only):** `getInstagramPosts(artistId, limit)` lee `graph.instagram.com/me/media` (caché 1 h, tag `instagram`), solo acepta fotos de `cdninstagram.com`/`fbcdn.net` y enlaces de `instagram.com`, ordena de la más reciente a la más antigua; ante cualquier fallo devuelve `[]`. `getInstagramToken(artistId)`: llave de `instagram_credentials` si no caducó, si no `INSTAGRAM_ACCESS_TOKEN`.
 - **`app/api/cron/instagram-refresh/route.ts` (NUEVO):** cron semanal (`vercel.json`, lunes 09:30 UTC) con `CRON_SECRET`; renueva la llave cuando faltan < 30 días o solo existe la semilla, y la guarda en la tabla. Nunca imprime la llave.
 - **Migración `20261204120000_instagram_credentials.sql` (NUEVA):** `instagram_credentials(artist_id pk, access_token, expires_at, updated_at)`, RLS sin policies (solo service role). Tipos añadidos a `lib/supabase/database.types.ts`.
-- **`next.config.ts`:** `remotePatterns` para `*.cdninstagram.com` y `*.fbcdn.net`.
+- **`next.config.ts`:** `remotePatterns` y CSP `img-src` para `*.cdninstagram.com` y `*.fbcdn.net` (con `unoptimized: true` desde el 4-dic las fotos se cargan directo en el navegador; sin el CSP saldrían bloqueadas).
 - **Portada, sección 04 · Diario:** con publicaciones → grilla de 6 enlazadas a cada publicación, fecha visible, texto al pasar/enfocar, marca de video o carrusel; sin publicaciones → las 6 imágenes fijas de antes. El botón `@gerardoecampos →` estaba oculto (`hidden`) y ahora se ve.
 - `.env.example`: `INSTAGRAM_ACCESS_TOKEN`. Pasos de configuración: `docs/INSTAGRAM.md`.
 - Revisado: `tsc --noEmit` y `eslint` sin errores. **No probado** contra Instagram real (falta la llave).
