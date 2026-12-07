@@ -173,18 +173,6 @@
     "catalog": "Catálogo (PDF)"
   },
   "penguin": {
-    "eyebrow": "Obra · Colección escultórica · Penguin",
-    "titleA": "Penguin.",
-    "titleB": "Hecho para permanecer.",
-    "lead": "Dos colecciones, una sola forma. Elija la suya, configúrela y solicítela sin salir del estudio.",
-    "sheet": {
-      "ref": "Ref.",
-      "edition": "Edición",
-      "editionValue": "{n} piezas por colección",
-      "sizes": "Tamaños",
-      "status": "Estado",
-      "statusValue": "Solicitudes abiertas"
-    },
     "window": {
       "island": "La isla",
       "collections": "Colección",

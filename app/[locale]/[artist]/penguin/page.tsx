@@ -49,29 +49,10 @@ export default async function PenguinPage({
 
   return (
     <div className="bg-gce-structure">
-      {/* ENTRADA */}
-      <section className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-x-16 gap-y-8 px-4 pb-10 pt-14 sm:pt-20">
-        <div className="min-w-0 flex-[999_1_520px] space-y-5">
-          <div className="eyebrow text-gce-concrete">{t("eyebrow")}</div>
-          <h1 className="display text-5xl leading-[0.95] text-gce-canvas sm:text-7xl lg:text-8xl">
-            {t("titleA")} <span className="text-gce-accent">{t("titleB")}</span>
-          </h1>
-          <p className="max-w-[62ch] text-lg text-gce-canvas">{t("lead")}</p>
-        </div>
-        <dl className="eyebrow grid flex-[1_1_280px] grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 border border-gce-concrete/35 p-6 text-gce-canvas gce-badge">
-          <dt className="text-gce-concrete">{t("sheet.ref")}</dt>
-          <dd>PEL · PES</dd>
-          <dt className="text-gce-concrete">{t("sheet.edition")}</dt>
-          <dd>{t("sheet.editionValue", { n: PEL_EDITION_SIZE })}</dd>
-          <dt className="text-gce-concrete">{t("sheet.sizes")}</dt>
-          <dd>14 · 24 · 48 · 60 · 90 cm</dd>
-          <dt className="text-gce-concrete">{t("sheet.status")}</dt>
-          <dd className="text-gce-accent">{t("sheet.statusValue")}</dd>
-        </dl>
-      </section>
+      <h1 className="sr-only">Penguin Endless Love · Endless Summer</h1>
 
-      {/* LA VENTANA */}
-      <section className="mx-auto max-w-6xl px-4">
+      {/* PENGUIN — a todo el ancho, bajo la doble cabecera (estudio + barra de Penguin) */}
+      <section>
         <PenguinWindow
           locale={locale}
           labels={{
