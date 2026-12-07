@@ -86,7 +86,7 @@ export function PenguinWindow({
       aria-pressed={view === v}
       onClick={() => show(v)}
       className={cn(
-        "display -mb-px shrink-0 border-b-[3px] pb-3.5 pt-4 text-lg transition sm:text-xl",
+        "display shrink-0 border-b-[3px] pb-3.5 pt-4 text-lg transition sm:text-xl",
         view === v
           ? "border-gce-accent text-gce-canvas"
           : "border-transparent text-gce-concrete hover:text-gce-canvas",
@@ -104,7 +104,7 @@ export function PenguinWindow({
     >
       <div className="border-b border-gce-concrete/35 bg-[#162029] px-4 sm:px-7">
         <div className="flex flex-wrap items-end justify-between gap-x-8">
-          <div role="group" aria-label={labels.collections} className="flex gap-5 overflow-x-auto sm:gap-7">
+          <div role="group" aria-label={labels.collections} className="flex gap-5 overflow-x-auto overflow-y-hidden [scrollbar-width:none] sm:gap-7">
             {tab("love", labels.love)}
             {tab("summer", labels.summer)}
             {tab("isla", labels.island)}

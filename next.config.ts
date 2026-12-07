@@ -58,9 +58,12 @@ const nextConfig: NextConfig = {
     // Las obras certificadas (PEL-0001…) se publican en el sitio de Rafael, que
     // es el destino de los chips. La isla y el certificado de /pel las leen de
     // ahí, por el mismo origen, para no tener dos copias de los datos.
+    // SOLO .json con nombre simple (ids de obra e index): la respuesta de un
+    // destino externo sale sin nuestros encabezados de seguridad, así que nunca
+    // debe poder traer HTML u otro tipo de archivo (revisión de Luis, PR #1).
     return [
       {
-        source: "/pel/obras/:file",
+        source: "/pel/obras/:file([a-z0-9]{1,40}\\.json)",
         destination: "https://penguin-endless-love.vercel.app/obras/:file",
       },
     ];
