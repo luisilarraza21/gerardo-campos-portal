@@ -14,7 +14,7 @@ import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/lib/i18n/routing";
-import { getArtistBySlug } from "@/lib/public/artist-data";
+import { getArtistBySlug, getArtistWorks } from "@/lib/public/artist-data";
 import { Link } from "@/lib/i18n/navigation";
 import { PenguinWindow } from "@/components/public/penguin-window";
 import {
@@ -38,7 +38,15 @@ export default async function PenguinPage({
   if (!artist) notFound();
 
   const t = await getTranslations("penguin");
-  const obras = await getLiveObras();
+  const [obras, works] = await Promise.all([getLiveObras(), getArtistWorks(artist.id)]);
+  // La foto que publica el sitio de Penguin es una miniatura (~180×240) y se
+  // ve pixelada en la tarjeta. Si la misma pieza está cargada en el portal
+  // (mismo título), se usa su foto en alta, que ya viene con fondo infinito.
+  const hiRes = new Map(
+    works
+      .filter((w) => w.primary_image_url)
+      .map((w) => [normTitle(w.title_es), w.primary_image_url as string]),
+  );
   const count = {
     love: obras.filter((o) => o.collection === "love").length,
     summer: obras.filter((o) => o.collection === "summer").length,
@@ -103,7 +111,13 @@ export default async function PenguinPage({
 
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
               {obras.map((o) => (
-                <ObraCard key={o.id} obra={o} t={t} surface={surfaceLabel(o.surface)} />
+                <ObraCard
+                  key={o.id}
+                  obra={o}
+                  t={t}
+                  surface={surfaceLabel(o.surface)}
+                  hiResPhoto={hiRes.get(normTitle(o.title)) ?? null}
+                />
               ))}
               <NextSlot serial={`PEL-${pad(count.love + 1, 4)}`} collection="Endless Love" t={t} />
               <NextSlot serial={`PES-${pad(count.summer + 1, 4)}`} collection="Endless Summer" t={t} />
@@ -133,14 +147,48 @@ export default async function PenguinPage({
 
 type T = Awaited<ReturnType<typeof getTranslations<"penguin">>>;
 
-function ObraCard({ obra, t, surface }: { obra: LiveObra; t: T; surface: string | null }) {
+/** Título comparable: sin acentos, minúsculas, solo letras y números. */
+function normTitle(s: string) {
+  return s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function ObraCard({
+  obra,
+  t,
+  surface,
+  hiResPhoto,
+}: {
+  obra: LiveObra;
+  t: T;
+  surface: string | null;
+  hiResPhoto: string | null;
+}) {
   const meta = [obra.sizeCm ? `${obra.sizeCm} cm` : null, surface, obra.year].filter(Boolean).join(" · ");
   return (
     <li className="flex flex-col overflow-hidden border border-gce-concrete/35 bg-[#162029] gce-badge">
-      {obra.photo && (
-        <div className="relative h-[300px] w-full">
-          <Image src={obra.photo} alt={obra.title} fill unoptimized sizes="320px" className="object-cover" />
+      {hiResPhoto ? (
+        // Foto en alta del portal, sobre su fondo blanco infinito: se ve
+        // completa (contain) y el blanco del marco continúa el de la foto.
+        <div className="relative h-[300px] w-full bg-white">
+          <Image
+            src={hiResPhoto}
+            alt={obra.title}
+            fill
+            sizes="(min-width: 640px) 320px, 100vw"
+            className="object-contain p-3"
+          />
         </div>
+      ) : (
+        obra.photo && (
+          <div className="relative h-[300px] w-full">
+            <Image src={obra.photo} alt={obra.title} fill unoptimized sizes="320px" className="object-cover" />
+          </div>
+        )
       )}
       <div className="flex flex-1 flex-col gap-2.5 p-5">
         <div className="eyebrow text-gce-accent">
