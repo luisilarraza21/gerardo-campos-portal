@@ -14,6 +14,7 @@ import {
 import { BuyNowButton } from "../../tienda/buy-now-button";
 import { AddToCartButton } from "../../tienda/add-to-cart";
 import { WorkLightbox } from "./work-lightbox";
+import { ArtworkFrame } from "@/components/public/artwork-frame";
 
 export default async function WorkPage({
   params,
@@ -110,28 +111,29 @@ export default async function WorkPage({
           <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
             {/* Galería sticky */}
             <div className="lg:sticky lg:top-24 lg:self-start space-y-4">
-              <div className="relative aspect-square overflow-hidden border-2 border-gce-concrete/15 bg-gce-canvas gce-badge">
-                {work.primary_image_url && (
-                  <Image
-                    src={work.primary_image_url}
-                    alt={title}
-                    fill
-                    sizes="(min-width: 1024px) 55vw, 100vw"
-                    className="object-contain p-4"
-                    priority
-                  />
-                )}
-                {/* Watermark logo-isotype bottom-right */}
-                <div className="pointer-events-none absolute bottom-4 right-4 opacity-20">
-                  <Image
-                    src="/brand/gerardo-campos/logo-isotype-white.png"
-                    alt=""
-                    width={64}
-                    height={64}
-                    className="h-12 w-12 sm:h-16 sm:w-16"
-                  />
-                </div>
-              </div>
+              {/* El marco toma la proporción de la obra: la imagen lo cubre
+                  entero sin recortarse y entra completa en la pantalla. */}
+              {work.primary_image_url && (
+                <ArtworkFrame
+                  src={work.primary_image_url}
+                  alt={title}
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  priority
+                  maxHeight="75svh"
+                  className="border-2 border-gce-concrete/15 gce-badge"
+                >
+                  {/* Watermark logo-isotype bottom-right */}
+                  <div className="pointer-events-none absolute bottom-4 right-4 opacity-20">
+                    <Image
+                      src="/brand/gerardo-campos/logo-isotype-white.png"
+                      alt=""
+                      width={64}
+                      height={64}
+                      className="h-12 w-12 sm:h-16 sm:w-16"
+                    />
+                  </div>
+                </ArtworkFrame>
+              )}
 
               {galleryImgs.length > 0 && (
                 <WorkLightbox images={galleryImgs} layout="strip" />

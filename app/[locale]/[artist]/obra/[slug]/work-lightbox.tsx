@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ArtworkFrame } from "@/components/public/artwork-frame";
 
 type Img = { url: string; alt: string };
 
@@ -111,43 +112,49 @@ export function WorkLightbox({
 
   const thumbs =
     layout === "strip" ? (
-      <div className="grid grid-cols-4 gap-3">
+      // Miniaturas de alto fijo: el ancho de cada marco sigue la proporción
+      // de la obra, así la imagen lo cubre entero sin recortarse.
+      <div className="flex flex-wrap gap-3">
         {images.map((img, i) => (
           <button
             type="button"
             key={img.url}
             onClick={() => openAt(i)}
-            className="relative aspect-square overflow-hidden border-2 border-gce-concrete/15 bg-gce-canvas transition hover:border-gce-accent"
+            className="relative overflow-hidden border-2 border-gce-concrete/15 transition hover:border-gce-accent"
           >
             <Image
               src={img.url}
               alt={img.alt}
-              fill
+              width={320}
+              height={320}
               sizes="160px"
-              className="object-contain p-1 transition hover:scale-105"
+              className="block h-20 w-auto max-w-[40vw] object-contain transition hover:scale-105 sm:h-24"
             />
           </button>
         ))}
       </div>
     ) : (
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      // Grilla tipo mosaico: cada marco toma la proporción de su obra.
+      <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
         {images.map((img, i) => (
           <button
             type="button"
             key={img.url}
             onClick={() => openAt(i)}
-            className="group relative aspect-[4/5] overflow-hidden border-2 border-gce-concrete/15 bg-gce-canvas gce-badge transition hover:-translate-y-1 hover:border-gce-accent"
+            className="group relative mb-5 block w-full break-inside-avoid transition hover:-translate-y-1"
           >
-            <Image
+            <ArtworkFrame
               src={img.url}
               alt={img.alt}
-              fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-contain p-2 transition group-hover:scale-105"
-            />
-            <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-gce-structure/75 px-2 py-1 text-[10px] uppercase tracking-wider text-bone opacity-0 transition group-hover:opacity-100">
-              Ampliar
-            </span>
+              maxHeight="80svh"
+              className="border-2 border-gce-concrete/15 gce-badge transition group-hover:border-gce-accent"
+              imageClassName="transition group-hover:scale-105"
+            >
+              <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-gce-structure/75 px-2 py-1 text-[10px] uppercase tracking-wider text-bone opacity-0 transition group-hover:opacity-100">
+                Ampliar
+              </span>
+            </ArtworkFrame>
           </button>
         ))}
       </div>
@@ -201,9 +208,9 @@ export function WorkLightbox({
               src={images[index].url}
               alt={images[index].alt}
               draggable={false}
-              className="absolute left-1/2 top-1/2 max-h-full max-w-full object-contain"
+              className="absolute inset-0 h-full w-full object-contain p-2 sm:p-4"
               style={{
-                transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${scale})`,
+                transform: `translate(${tx}px, ${ty}px) scale(${scale})`,
                 transition: pointers.current.size ? "none" : "transform 120ms ease",
               }}
             />

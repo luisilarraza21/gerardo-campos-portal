@@ -15,6 +15,7 @@
  */
 import { firstWorkImageBySeries, seriesCover } from "@/lib/public/series-cover";
 import { notFound } from "next/navigation";
+import { ArtworkFrame } from "@/components/public/artwork-frame";
 import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -93,15 +94,17 @@ export default async function ArtistHome({
           {heroWork?.primary_image_url && (
             <Link
               href={`/${slug}/obra/${heroWork.slug}`}
-              className="relative block h-[48svh] w-full bg-white gce-badge lg:order-2 lg:h-[72svh]"
+              className="block w-full [--frame-h:48svh] lg:order-2 lg:[--frame-h:72svh]"
             >
-              <Image
+              {/* El marco se ajusta a la proporción de la obra y entra
+                  completo en la altura disponible. */}
+              <ArtworkFrame
                 src={heroWork.primary_image_url}
                 alt={(isEs ? heroWork.title_es : heroWork.title_en) ?? heroWork.title_es}
-                fill
                 priority
                 sizes="(min-width: 1024px) 52vw, 100vw"
-                className="object-contain p-4"
+                maxHeight="var(--frame-h)"
+                className="gce-badge"
               />
             </Link>
           )}
@@ -313,7 +316,7 @@ export default async function ArtistHome({
                 {t("recentWorks")}
               </h2>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
               {works.slice(0, 6).map((w) => {
                 const title =
                   locale === "en" ? w.title_en ?? w.title_es : w.title_es;
@@ -321,19 +324,21 @@ export default async function ArtistHome({
                   <Link
                     key={w.id}
                     href={`/${slug}/obra/${w.slug}`}
-                    className="group block"
+                    className="group mb-6 block break-inside-avoid"
                   >
+                    {/* El marco toma la proporción de la obra (sin recortes
+                        ni bandas vacías). Sin imagen, cae a un 3:4. */}
                     <div
-                      className="relative aspect-[3/4] overflow-hidden border-2 border-gce-concrete/15 p-4 transition group-hover:border-gce-accent group-hover:shadow-2xl group-hover:shadow-gce-accent/10 gce-badge"
+                      className={`relative overflow-hidden border-2 border-gce-concrete/15 transition group-hover:border-gce-accent group-hover:shadow-2xl group-hover:shadow-gce-accent/10 gce-badge ${w.primary_image_url ? "" : "aspect-[3/4]"}`}
                       style={{ backgroundColor: "#2A2A2A" }}
                     >
                       {w.primary_image_url ? (
-                        <Image
+                        <ArtworkFrame
                           src={w.primary_image_url}
                           alt={title}
-                          fill
                           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-contain transition duration-500 group-hover:scale-105"
+                          maxHeight="80svh"
+                          imageClassName="transition duration-500 group-hover:scale-105"
                         />
                       ) : (
                         <div className="absolute inset-0 grid place-items-center">
