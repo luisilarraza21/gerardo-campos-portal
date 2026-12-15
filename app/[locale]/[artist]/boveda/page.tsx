@@ -5,6 +5,7 @@
  * en la tabla works se puede filtrar por eso.
  */
 import { notFound } from "next/navigation";
+import { ArtworkFrame } from "@/components/public/artwork-frame";
 import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -96,7 +97,7 @@ export default async function BovedaPage({
             </p>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
             {vaultWorks.map((w, idx) => {
               const title =
                 locale === "en" ? w.title_en ?? w.title_es : w.title_es;
@@ -105,16 +106,18 @@ export default async function BovedaPage({
                 <Link
                   key={w.id}
                   href={`/${slug}/obra/${w.slug}`}
-                  className="group block overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure transition hover:-translate-y-0.5 hover:border-gce-depth gce-badge"
+                  className="group mb-6 block break-inside-avoid overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure transition hover:-translate-y-0.5 hover:border-gce-depth gce-badge"
                 >
-                  <div className="relative aspect-square bg-gce-structure-soft">
+                  <div
+                    className={`relative bg-gce-structure-soft ${w.primary_image_url ? "" : "aspect-square"}`}
+                  >
                     {w.primary_image_url ? (
-                      <Image
+                      <ArtworkFrame
                         src={w.primary_image_url}
                         alt={title}
-                        fill
                         sizes="(min-width: 1024px) 33vw, 50vw"
-                        className="object-cover transition duration-500 group-hover:scale-105"
+                        maxHeight="80svh"
+                        imageClassName="transition duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="absolute inset-0 grid place-items-center">

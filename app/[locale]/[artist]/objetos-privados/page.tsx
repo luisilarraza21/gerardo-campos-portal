@@ -8,6 +8,7 @@
  * publicada en el admin, la ruta responde 404 (no se filtra que existe).
  */
 import { notFound } from "next/navigation";
+import { ArtworkFrame } from "@/components/public/artwork-frame";
 import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -115,7 +116,7 @@ export default async function PrivateObjectsPage({
             </p>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
             {works.map((w, idx) => {
               const title = isEs ? w.title_es : (w.title_en ?? w.title_es);
               const num = String(idx + 1).padStart(2, "0");
@@ -123,16 +124,18 @@ export default async function PrivateObjectsPage({
                 <Link
                   key={w.id}
                   href={`/${slug}/obra/${w.slug}`}
-                  className="group block overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure transition hover:-translate-y-0.5 hover:border-gce-accent gce-badge"
+                  className="group mb-6 block break-inside-avoid overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure transition hover:-translate-y-0.5 hover:border-gce-accent gce-badge"
                 >
-                  <div className="relative aspect-square bg-white">
+                  <div
+                    className={`relative bg-white ${w.primary_image_url ? "" : "aspect-square"}`}
+                  >
                     {w.primary_image_url ? (
-                      <Image
+                      <ArtworkFrame
                         src={w.primary_image_url}
                         alt={title}
-                        fill
                         sizes="(min-width: 1024px) 33vw, 50vw"
-                        className="object-contain p-3 transition duration-500 group-hover:scale-105"
+                        maxHeight="80svh"
+                        imageClassName="transition duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="absolute inset-0 grid place-items-center">

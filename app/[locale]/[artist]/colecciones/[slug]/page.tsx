@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ArtworkFrame } from "@/components/public/artwork-frame";
 import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -137,7 +138,7 @@ export default async function CollectionDetail({
           </div>
 
           {works.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
               {works.map((w) => {
                 const title =
                   locale === "en" ? w.title_en ?? w.title_es : w.title_es;
@@ -145,7 +146,7 @@ export default async function CollectionDetail({
                   <Link
                     key={w.id}
                     href={`/${artistSlug}/obra/${w.slug}`}
-                    className="group relative block overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure gce-badge transition hover:-translate-y-1"
+                    className="group relative mb-6 block break-inside-avoid overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure gce-badge transition hover:-translate-y-1"
                   >
                     {/* Watermark isotype */}
                     <div className="pointer-events-none absolute right-3 bottom-3 z-10 opacity-20">
@@ -158,17 +159,15 @@ export default async function CollectionDetail({
                       />
                     </div>
 
-                    <div className="relative aspect-square overflow-hidden bg-white">
-                      {w.primary_image_url && (
-                        <Image
-                          src={w.primary_image_url}
-                          alt={title}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-contain p-3 transition duration-500 group-hover:scale-105"
-                        />
-                      )}
-                    </div>
+                    {w.primary_image_url && (
+                      <ArtworkFrame
+                        src={w.primary_image_url}
+                        alt={title}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        maxHeight="80svh"
+                        imageClassName="transition duration-500 group-hover:scale-105"
+                      />
+                    )}
                     <div className="p-5">
                       <div className="display text-xl text-bone">{title}</div>
                       <div className="mt-2 text-xs text-bone/75 uppercase tracking-[0.15em]">

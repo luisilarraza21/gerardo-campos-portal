@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ArtworkFrame } from "@/components/public/artwork-frame";
 import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -138,7 +139,7 @@ export default async function ShopPage({
               </p>
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
               {works.map((w) => {
                 const title = isEn ? w.title_en ?? w.title_es : w.title_es;
                 const priceLabel =
@@ -152,38 +153,36 @@ export default async function ShopPage({
                 return (
                   <article
                     key={w.id}
-                    className="relative flex flex-col overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure-soft gce-badge"
+                    className="relative mb-6 flex break-inside-avoid flex-col overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure-soft gce-badge"
                   >
                     <Link
                       href={`/${slug}/obra/${w.slug}`}
                       className="group relative block"
                     >
-                      {/* Aspect 3:4 + object-contain: el sculpture vertical
-                          (~781×1200) se ve COMPLETO sin recortar la cabeza.
-                          Padding sutil + bg matching #2A2A2A para fundido. */}
-                      <div className="relative aspect-[3/4] overflow-hidden bg-gce-canvas">
-                        {w.primary_image_url && (
-                          <Image
-                            src={w.primary_image_url}
-                            alt={title}
-                            fill
-                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                            className="object-contain p-4 transition duration-500 group-hover:scale-[1.03]"
-                          />
-                        )}
-                        <div
-                          aria-hidden
-                          className="pointer-events-none absolute bottom-3 right-3 opacity-20"
+                      {/* El marco toma la proporción de la obra: se ve completa,
+                          sin recortes ni bandas vacías alrededor. */}
+                      {w.primary_image_url && (
+                        <ArtworkFrame
+                          src={w.primary_image_url}
+                          alt={title}
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          maxHeight="80svh"
+                          imageClassName="transition duration-500 group-hover:scale-[1.03]"
                         >
-                          <Image
-                            src="/brand/gerardo-campos/logo-isotype-white.png"
-                            alt=""
-                            width={48}
-                            height={48}
-                            className="h-10 w-10 object-contain"
-                          />
-                        </div>
-                      </div>
+                          <div
+                            aria-hidden
+                            className="pointer-events-none absolute bottom-3 right-3 opacity-20"
+                          >
+                            <Image
+                              src="/brand/gerardo-campos/logo-isotype-white.png"
+                              alt=""
+                              width={48}
+                              height={48}
+                              className="h-10 w-10 object-contain"
+                            />
+                          </div>
+                        </ArtworkFrame>
+                      )}
                     </Link>
                     <div className="flex flex-1 flex-col gap-3 p-5">
                       <Link
