@@ -37,6 +37,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.in" },
       // Placeholder de imágenes de muestra
       { protocol: "https", hostname: "placehold.co" },
+      // Diario de Instagram (lib/public/instagram.ts)
+      { protocol: "https", hostname: "*.cdninstagram.com" },
+      { protocol: "https", hostname: "*.fbcdn.net" },
     ],
   },
   experimental: {
@@ -73,7 +76,8 @@ const nextConfig: NextConfig = {
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.in https://placehold.co http://127.0.0.1:54321 http://localhost:54321",
+      // Diario de Instagram: con unoptimized:true el navegador carga las fotos directo de Instagram.
+      "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.in https://placehold.co https://*.cdninstagram.com https://*.fbcdn.net http://127.0.0.1:54321 http://localhost:54321",
       "font-src 'self' data:",
       "connect-src 'self' https://*.supabase.co https://*.supabase.in wss://*.supabase.co http://127.0.0.1:54321 ws://127.0.0.1:54321",
       // /penguin muestra el sitio de Penguin (/pel, mismo origen) en una ventana.

@@ -505,6 +505,35 @@ export type Database = {
           },
         ]
       }
+      instagram_credentials: {
+        Row: {
+          access_token: string
+          artist_id: string
+          expires_at: string
+          updated_at: string
+        }
+        Insert: {
+          access_token: string
+          artist_id: string
+          expires_at: string
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          artist_id?: string
+          expires_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "instagram_credentials_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: true
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_subscribers: {
         Row: {
           artist_id: string
