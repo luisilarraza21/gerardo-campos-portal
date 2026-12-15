@@ -8,6 +8,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/lib/i18n/routing";
 import { AWARDS } from "@/lib/public/awards";
+import { resolveCollabLogo } from "@/lib/public/collab-logos";
 import {
   CollabTimeline,
   type CollabItem,
@@ -64,7 +65,7 @@ export default async function WorksMilestonesPage({
     description: isEs
       ? e.description_es
       : (e.description_en ?? e.description_es),
-    imageUrl: e.image_url,
+    logo: resolveCollabLogo(e.image_url),
     externalUrl: e.external_url,
   }));
   const firstYear = timelineItems.find((i) => i.year !== null)?.year;

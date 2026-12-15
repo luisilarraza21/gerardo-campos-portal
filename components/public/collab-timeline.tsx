@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import type { CollabLogo } from "@/lib/public/collab-logos";
 
 export type CollabItem = {
   id: string;
@@ -10,9 +11,20 @@ export type CollabItem = {
   year: number | null;
   place: string;
   description: string | null;
-  imageUrl: string | null;
+  logo: CollabLogo | null;
   externalUrl: string | null;
 };
+
+/**
+ * Ancho del logo (en % de la caja 4:3) para que todos ocupen una superficie
+ * parecida: los apaisados no se ven diminutos ni los cuadrados gigantes.
+ * Área objetivo ~22 % de la caja; tope 82 % de ancho y 66 % de alto.
+ */
+function logoWidth(aspect: number): string {
+  const boxRatio = 3 / 4; // alto / ancho de la caja
+  const w = Math.min(Math.sqrt(0.22 * boxRatio * aspect), 0.82, 0.66 * boxRatio * aspect);
+  return `${(w * 100).toFixed(1)}%`;
+}
 
 export type CollabLabels = {
   /** Nombre accesible del carrusel. */
@@ -181,15 +193,35 @@ export function CollabTimeline({
                     opacity: "calc(0.4 + 0.6 * var(--focus, 1))",
                   }}
                 >
-                  {item.imageUrl ? (
-                    <span className="relative block aspect-[4/3] bg-white">
-                      <Image
-                        src={item.imageUrl}
-                        alt=""
-                        fill
-                        sizes="(min-width: 640px) 352px, 72vw"
-                        className="object-contain p-6"
-                      />
+                  {item.logo ? (
+                    // Panel Lienzo (BRAND.md: superficie tipo papel). Los logos son
+                    // SVG transparentes: en escala de grises fuera de foco y en su
+                    // color original en la tarjeta activa. Sin filtros de silueta:
+                    // logos con calados (Pepsi, Hard Rock, Cacique) se perderían.
+                    <span className="relative grid aspect-[4/3] place-items-center bg-gce-canvas">
+                      {item.logo.aspect ? (
+                        <Image
+                          src={item.logo.src}
+                          alt=""
+                          width={400}
+                          height={Math.round(400 / item.logo.aspect)}
+                          unoptimized
+                          className={`h-auto transition-[filter] duration-300 motion-reduce:transition-none ${
+                            current ? "" : "grayscale"
+                          }`}
+                          style={{ width: logoWidth(item.logo.aspect) }}
+                        />
+                      ) : (
+                        <Image
+                          src={item.logo.src}
+                          alt=""
+                          fill
+                          sizes="(min-width: 640px) 352px, 72vw"
+                          className={`object-contain p-8 transition-[filter] duration-300 motion-reduce:transition-none ${
+                            current ? "" : "grayscale"
+                          }`}
+                        />
+                      )}
                     </span>
                   ) : (
                     // Sin logo todavía: el nombre de la marca ocupa su lugar.
