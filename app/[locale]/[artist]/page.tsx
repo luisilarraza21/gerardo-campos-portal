@@ -257,8 +257,7 @@ export default async function ArtistHome({
                     className="group block overflow-hidden border-2 border-gce-concrete/15 bg-gce-structure transition hover:-translate-y-0.5 hover:border-gce-accent hover:shadow-2xl hover:shadow-gce-accent/10 gce-badge"
                   >
                     <div
-                      className="relative aspect-[3/4] p-4"
-                      style={{ backgroundColor: "#2A2A2A" }}
+                      className="relative aspect-[3/4] overflow-hidden bg-gce-structure-soft"
                     >
                       {cover.src ? (
                         <Image
@@ -266,7 +265,7 @@ export default async function ArtistHome({
                           alt={name}
                           fill
                           sizes="(min-width: 1024px) 33vw, 50vw"
-                          className="object-contain transition duration-500 group-hover:scale-105"
+                          className="object-cover object-center transition duration-500 group-hover:scale-105"
                         />
                       ) : (
                         <div className="absolute inset-0 grid place-items-center">

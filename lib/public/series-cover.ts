@@ -22,7 +22,7 @@ export function firstWorkImageBySeries(works: CoverWork[]) {
   return map;
 }
 
-/** Devuelve la imagen a mostrar y si es una obra (para encuadrarla sobre blanco). */
+/** Devuelve la imagen a mostrar y si es una obra de respaldo (hoy todas se encuadran igual, `object-cover`). */
 export function seriesCover(
   coverImageUrl: string | null,
   workImage: string | undefined,
