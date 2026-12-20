@@ -124,7 +124,7 @@ export default async function CollectionsIndex({
                   }`}
                 >
                   <div
-                    className={`relative bg-gce-structure-soft ${
+                    className={`relative overflow-hidden bg-gce-structure-soft ${
                       isFeatured ? "aspect-[16/9]" : "aspect-[4/3]"
                     }`}
                   >
@@ -134,11 +134,7 @@ export default async function CollectionsIndex({
                         alt={name}
                         fill
                         sizes="(min-width: 1024px) 33vw, 50vw"
-                        className={`transition duration-500 group-hover:scale-105 ${
-                          cover.isWork
-                            ? "bg-white object-contain p-3"
-                            : "object-cover object-top"
-                        }`}
+                        className="object-cover object-center transition duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="absolute inset-0 grid place-items-center">
